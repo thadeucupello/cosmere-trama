@@ -5,6 +5,7 @@
     { "source": "/nalthis", "destination": "/nalthis.html" },
     { "source": "/projetos-secretos", "destination": "/projetos-secretos.html" },
     { "source": "/jornada", "destination": "/jornada.html" },
+    { "source": "/proximo-livro", "destination": "/proximo-livro.html" },
     { "source": "/biblioteca", "destination": "/biblioteca.html" },
     { "source": "/arquivos", "destination": "/arquivos.html" },
     { "source": "/arquivos/por-onde-comecar-brandon-sanderson", "destination": "/arquivos/por-onde-comecar-brandon-sanderson.html" },
