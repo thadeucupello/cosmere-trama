@@ -202,7 +202,7 @@ export default function CosmereSystem() {
             <p>{world.teaser}</p>
             {book && (
               <div className="system__book">
-                <img className="book" src={getThumb(book.id)} alt="" width={360} height={568} />
+                <img className="book" src={getThumb(book.id)} alt="" width={360} height={540} />
                 <p>Comece por <strong>{book.title}</strong></p>
               </div>
             )}

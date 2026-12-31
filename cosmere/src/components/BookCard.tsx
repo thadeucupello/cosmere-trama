@@ -19,7 +19,7 @@ export default function BookCard({ book, highlighted = false }: { book: Book; hi
     <article id={book.id} className={`book-card ${highlighted ? 'is-highlighted' : ''}`}>
       <div className="book-card__cover">
         {book.cover
-          ? <img className="book" src={book.cover} alt={`Capa de ${book.title}`} loading="lazy" width={640} height={1010} />
+          ? <img className="book" src={book.cover} alt={`Capa de ${book.title}`} loading="lazy" width={720} height={1080} />
           : <div className="book book--blank" role="img" aria-label={`Capa de ${book.title} ainda não disponível`}>{book.title}</div>}
       </div>
       <div className="book-card__body">

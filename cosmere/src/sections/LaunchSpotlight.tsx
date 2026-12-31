@@ -10,7 +10,7 @@ export default function LaunchSpotlight() {
   return (
     <section className="band--yellow launch" aria-label="Lançamento">
       <div className="wrap">
-        <img className="book" src={book.cover} alt={`Capa de ${book.title}`} width={640} height={957} />
+        <img className="book" src={book.cover} alt={`Capa de ${book.title}`} width={720} height={1077} />
         <div>
           <h2 className="title title--xl">{campaignHighlight.headline}</h2>
           <p className="lead">{campaignHighlight.description}</p>

@@ -17,7 +17,7 @@ export default function WorldPosters() {
               <span className="poster__tagline">{p.tagline}</span>
               <Fit as="h3" lines={[p.name]} em={p.em} />
               <Planet kind={p.id as PlanetKind} />
-              <img className="book" src={book.cover} alt="" loading="lazy" width={640} height={1010} />
+              <img className="book" src={book.cover} alt="" loading="lazy" width={720} height={1080} />
               <span className="poster__strip"><span>Comece por</span><strong>{book.title}</strong></span>
             </Link>
           );

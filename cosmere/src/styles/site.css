@@ -63,9 +63,9 @@ button, input { font: inherit; color: inherit; }
 .paper { background: #fff; color: var(--ink); }
 .paper .book-card__available { color: var(--ink); }
 
-/* Livro: lombada clara e sombra, como nas artes */
-.book { width: 100%; aspect-ratio: 640 / 1010; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: 0 1.2em 2.2em -0.6em rgba(0, 0, 0, 0.55), 0 0.2em 0.5em rgba(0, 0, 0, 0.25); }
-.book--blank { display: grid; place-items: center; padding: 1rem; background: var(--black); color: #fff; text-align: center; }
+/* Livro: cada capa na sua proporção original, sem cortar nem esticar */
+.book { width: 100%; height: auto; border-radius: 2px 4px 4px 2px; box-shadow: 0 1.2em 2.2em -0.6em rgba(0, 0, 0, 0.55), 0 0.2em 0.5em rgba(0, 0, 0, 0.25); }
+.book--blank { display: grid; aspect-ratio: 2 / 3; place-items: center; padding: 1rem; background: var(--black); color: #fff; text-align: center; }
 
 /* ── Cabeçalho e menu ── */
 .site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 68px; padding-inline: var(--gutter); background: var(--black); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
@@ -122,7 +122,7 @@ button, input { font: inherit; color: inherit; }
 
 .launch { overflow: hidden; }
 .launch .wrap { display: grid; grid-template-columns: minmax(180px, 330px) 1fr; gap: clamp(1.5rem, 6vw, 6rem); align-items: center; }
-.launch .book { aspect-ratio: 640 / 957; margin-block: 2.5rem; }
+.launch .book { margin-block: 2.5rem; }
 .launch .wrap > div { padding-block: clamp(2.5rem, 5vw, 5rem); }
 .launch .title { font-size: clamp(2.5rem, 1.4rem + 4.8vw, 6rem); line-height: 0.92; }
 .launch .actions { margin-top: 1.8rem; }
@@ -229,6 +229,8 @@ button, input { font: inherit; color: inherit; }
 .shelf--3 { grid-template-columns: repeat(3, 1fr); }
 .band--tint .shelf { margin-top: 2.5rem; }
 .book-card { display: flex; flex-direction: column; scroll-margin-top: 100px; }
+/* as capas têm alturas um pouco diferentes: apoiadas na mesma linha, como na estante */
+.shelf .book-card__cover { display: flex; align-items: flex-end; aspect-ratio: 630 / 1000; }
 .book-card__body { display: flex; flex-direction: column; flex: 1; align-items: flex-start; gap: 0.6rem; padding-top: 1.4rem; font-size: 1rem; line-height: 1.55; color: var(--soft); }
 .book-card h3 { color: var(--ink); font-weight: 700; font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.02em; }
 .book-card__original { font-size: 0.95rem; margin-top: -0.3rem; }
@@ -339,6 +341,7 @@ button, input { font: inherit; color: inherit; }
   .shelf, .shelf--5, .shelf--3 { grid-template-columns: 1fr; gap: 2.2rem; }
   .book-card, .single .book-card { flex-direction: row; gap: 1.1rem; }
   .book-card__cover, .single .book-card__cover { flex: 0 0 36%; }
+  .shelf .book-card__cover { display: block; aspect-ratio: auto; }
   .book-card__body { padding-top: 0; }
   .site-footer__main { flex-direction: column; gap: 1.4rem; }
   .site-footer__main nav { width: 100%; }

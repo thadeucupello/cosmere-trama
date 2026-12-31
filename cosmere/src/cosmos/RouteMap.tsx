@@ -17,21 +17,34 @@ const linkTo = (stop: Stop) => {
   return `/${world === 'secret-projects' ? 'projetos-secretos' : world}#${stop.bookId}`;
 };
 
-/** Posição das paradas: onda na horizontal em telas largas, zigue-zague vertical no celular. */
+/**
+ * Posição das paradas: onda na horizontal em telas largas, zigue-zague vertical no celular.
+ * Rotas longas viram várias faixas, percorridas em serpentina (a segunda volta da direita para a esquerda).
+ */
 function layout(stops: Stop[], W: number) {
   const phone = W < 760;
   const n = stops.length;
   const row = 196;
-  const H = phone ? row * n + 24 : Math.min(620, Math.max(500, W * 0.42));
-  const cover = phone ? 88 : Math.min(150, (W / n) * 0.52);
-  const points = stops.map((_, i) => (phone
-    ? { x: W * (i % 2 ? 0.7 : 0.3), y: row * (i + 0.5) + 12 }
-    : { x: (W * (i + 0.5)) / n, y: H * (i % 2 ? 0.55 : 0.34) }));
+  const lanes = phone ? 1 : Math.ceil(n / (n > 7 ? (W < 1100 ? 4 : 6) : n));
+  const perLane = Math.ceil(n / lanes);
+  const laneH = lanes > 1 ? 490 : Math.min(620, Math.max(500, W * 0.42));
+  const H = phone ? row * n + 24 : laneH * lanes;
+  const laneOf = (i: number) => (phone ? 0 : Math.floor(i / perLane));
+  const inLane = (lane: number) => Math.min(perLane, n - lane * perLane);
+  const cover = phone ? 88 : Math.min(150, (W / perLane) * 0.52);
+  const points = stops.map((_, i) => {
+    if (phone) return { x: W * (i % 2 ? 0.7 : 0.3), y: row * (i + 0.5) + 12 };
+    const lane = laneOf(i);
+    const step = (i % perLane) + 0.5;
+    const along = step / inLane(lane);
+    const wave = lanes > 1 ? (i % 2 ? 0.5 : 0.36) : (i % 2 ? 0.55 : 0.34);
+    return { x: W * (lane % 2 ? 1 - along : along), y: laneH * (lane + wave) };
+  });
 
   const planets: { kind: Stop['planet']; x: number; y: number; size: number; key: string }[] = [];
   for (let i = 0; i < n;) {
     let j = i;
-    while (j + 1 < n && stops[j + 1].planet === stops[i].planet) j += 1;
+    while (j + 1 < n && stops[j + 1].planet === stops[i].planet && laneOf(j + 1) === laneOf(i)) j += 1;
     const group = points.slice(i, j + 1);
     const count = group.length;
     planets.push({
@@ -39,10 +52,10 @@ function layout(stops: Stop[], W: number) {
       key: `${stops[i].planet}-${i}`,
       x: count > 1 && phone ? W / 2 : group.reduce((s, p) => s + p.x, 0) / count,
       y: group.reduce((s, p) => s + p.y, 0) / count,
-      size: phone ? Math.min(W * 1.15, count > 1 ? row * count * 0.98 : 205) : Math.min(H * 1.12, (W / n) * (count > 1 ? count * 0.92 : 1.1)),
+      size: phone ? Math.min(W * 1.15, count > 1 ? row * count * 0.98 : 205) : Math.min(laneH * 1.12, (W / inLane(laneOf(i))) * (count > 1 ? count * 0.92 : 1.1)),
     });
     // Uma saga inteira no mesmo mundo: o planeta vira o horizonte de todas as paradas.
-    if (count > 3 && !phone) {
+    if (count === n && count > 3 && !phone) {
       const world = planets[planets.length - 1];
       world.size = W * 1.12;
       world.y = world.size / 2 + H * 0.07;
@@ -53,6 +66,11 @@ function layout(stops: Stop[], W: number) {
   const line = points.map((p, i) => {
     if (!i) return `M${p.x} ${p.y}`;
     const q = points[i - 1];
+    // Troca de faixa: a linha faz a curva pela borda, sem cruzar as capas.
+    if (laneOf(i) !== laneOf(i - 1)) {
+      const edge = laneOf(i) % 2 ? W * 1.02 : -W * 0.02;
+      return `C${edge} ${q.y} ${edge} ${p.y} ${p.x} ${p.y}`;
+    }
     return phone
       ? `C${q.x} ${(q.y + p.y) / 2} ${p.x} ${(q.y + p.y) / 2} ${p.x} ${p.y}`
       : `C${(q.x + p.x) / 2} ${q.y} ${(q.x + p.x) / 2} ${p.y} ${p.x} ${p.y}`;
@@ -101,10 +119,10 @@ export default function RouteMap({ selected, onSelect }: Props) {
             </svg>
             <ol>
               {stops.map((stop, i) => (
-                <li key={stop.bookId} className={`route__stop ${plan.phone ? (i % 2 ? 'is-right' : 'is-left') : ''}`}
-                  style={{ left: plan.points[i].x, top: plan.points[i].y, width: plan.cover, animationDelay: `${0.15 + i * 0.16}s` }}>
+                <li key={stop.label} className={`route__stop ${plan.phone ? (i % 2 ? 'is-right' : 'is-left') : ''}`}
+                  style={{ left: plan.points[i].x, top: plan.points[i].y, width: plan.cover, animationDelay: `${0.15 + Math.min(i, 7) * 0.16}s` }}>
                   <Link to={linkTo(stop)}>
-                    <img className="book" src={getThumb(stop.thumb ?? stop.bookId)} alt="" width={360} height={568} />
+                    <img className="book" src={getThumb(stop.thumb ?? stop.bookId)} alt="" width={360} height={540} />
                     <span className="route__name">
                       <small>{i + 1}. {cosmos.find((w) => w.id === stop.planet)!.name}</small>
                       <strong>{stop.label}</strong>
@@ -120,7 +138,7 @@ export default function RouteMap({ selected, onSelect }: Props) {
       <div className="route__foot" aria-live="polite">
         <div>
           <h3>{path.title}</h3>
-          <p>{path.tagline} Primeiro livro: <strong>{path.firstBook}</strong>.</p>
+          <p>{path.tagline} São {stops.length} livros. Primeiro livro: <strong>{path.firstBook}</strong>.</p>
         </div>
         <button type="button" className="btn" onClick={() => onSelect(view)} aria-pressed={chosen}>{chosen ? 'Jornada escolhida' : 'Escolher esta jornada'}</button>
       </div>

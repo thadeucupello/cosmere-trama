@@ -173,13 +173,11 @@ indicando exatamente onde cada arquivo deve entrar:
 | Capas dos livros | ✅ 17 capas já adicionadas em `src/assets/books/` |
 | Imagens ambientais dos mundos (se desejar substituir os efeitos em CSS) | `src/assets/worlds/` |
 
-**Padronização de tamanho**: todas as capas do catálogo (incluindo os boxes)
-passam por um recorte automático de fundo branco seguido de um ajuste para
-um canvas fixo de 640×960px (proporção 2:3 — a mesma do quadro de cada card
-na Biblioteca). Isso garante que a grade de livros fique sempre uniforme,
-mesmo quando as artes originais chegam em tamanhos e proporções diferentes.
-Ao substituir alguma capa no futuro, vale aplicar o mesmo tratamento para
-manter a consistência.
+**Proporção das capas**: cada capa entra na proporção original do arquivo
+oficial (720px de largura, altura livre), sem esticar nem cortar. O site apoia
+as capas na mesma linha, então alturas um pouco diferentes não desalinham a
+grade. A versão pequena usada nos mapas fica em `src/assets/books/thumbs/`
+(360px de largura, em webp) e precisa ser refeita junto com a capa.
 
 **Capas já integradas**: O Império Final, O Poço da Ascensão, O Herói das Eras,
 Mistborn: História Secreta, Box Mistborn Wax & Wayne, A Liga da Lei, As

@@ -46,7 +46,7 @@ export default function WorldPage(p: Props) {
           <Fit lines={p.lines} em={p.em} />
           <div className="poster-hero__body">
             <div className={`poster-hero__covers poster-hero__covers--${p.coverIds.length}`}>
-              {p.coverIds.map((id) => <img key={id} className="book" src={cover(id).cover} alt={`Capa de ${cover(id).title}`} width={640} height={1010} />)}
+              {p.coverIds.map((id) => <img key={id} className="book" src={cover(id).cover} alt={`Capa de ${cover(id).title}`} width={720} height={1080} />)}
             </div>
             <p className="poster-hero__lead">{p.subtitle}</p>
             <div className="poster-hero__start">
