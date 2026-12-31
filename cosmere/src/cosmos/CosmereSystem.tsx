@@ -39,10 +39,11 @@ export default function CosmereSystem() {
     let last = 0;
     const dpr = Math.min(devicePixelRatio, 2);
     const measure = () => {
+      if (!lines.current) return; // a pessoa já saiu da página
       W = box.clientWidth;
       H = box.clientHeight;
-      lines.current!.width = W * dpr;
-      lines.current!.height = H * dpr;
+      lines.current.width = W * dpr;
+      lines.current.height = H * dpr;
       // se o aparelho aumenta a letra, o título encolhe para caber
       const heading = title.current!.parentElement!;
       heading.style.fontSize = '';

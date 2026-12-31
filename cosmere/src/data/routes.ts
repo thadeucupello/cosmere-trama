@@ -10,6 +10,9 @@ export interface Stop {
   thumb?: string;
 }
 
+/** Identifica o livro da parada, também quando ele é um volume de um box. */
+export const stopId = (stop: Stop) => stop.thumb ?? stop.bookId;
+
 /** Pergunta que apresenta cada rota. */
 export const routePrompt: Record<PathId, string> = {
   aventura: 'Quero a melhor porta de entrada',

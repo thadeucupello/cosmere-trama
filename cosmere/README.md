@@ -253,3 +253,12 @@ src/
   para evitar saltos de layout.
 - O catálogo funciona mesmo com JavaScript limitado, pois o conteúdo
   principal é HTML real, não depende de canvas ou de animações para ser lido.
+
+## Progresso de leitura ("Já li")
+
+Na página Jornada, a pessoa marca os livros que já leu. A lista fica só no aparelho
+dela (`cosmere:lidos`, em `src/hooks/useRead.ts`), sem cadastro. Como o endereço
+divulgado mostra este site dentro de uma moldura, a lista também é guardada pela
+página de fora (`api/campaign.js`, no repositório `ediouro`), por mensagens
+`cosmere:pedir`, `cosmere:guardar` e `cosmere:lidos`. A arte de compartilhar
+(1080×1920) é desenhada no próprio aparelho por `src/lib/journeyImage.ts`.

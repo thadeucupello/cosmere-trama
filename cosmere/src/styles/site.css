@@ -152,18 +152,35 @@ button, input { font: inherit; color: inherit; }
 .route__tabs span { font-weight: 400; }
 .route__map { position: relative; overflow: hidden; }
 .route__planet { position: absolute; translate: -50% -50%; animation: appear 0.9s both; }
-.route__planet .planet { width: 100%; height: auto; }
+.route__planet .planet { width: 100%; height: auto; opacity: var(--lit, 1); transition: opacity 0.8s; }
 .route__line { position: absolute; inset: 0; fill: none; }
 .route__track { stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
 .route__trail { stroke: var(--yellow); stroke-width: 3; stroke-dasharray: 1; animation: travel 1.6s var(--ease) both; }
 .route__line circle { fill: #fff; stroke: var(--yellow); stroke-width: 3; }
 .route__stop { position: absolute; translate: -50% -50%; animation: arrive 0.6s var(--ease) both; }
-.route__stop a { display: block; text-decoration: none; }
+.route__stop > a { position: relative; display: block; text-decoration: none; }
 .route__stop .book { transition: transform 0.35s var(--ease); }
-.route__stop a:hover .book { transform: translateY(-8px); }
-.route__name { position: absolute; top: calc(100% + 0.9rem); left: 50%; translate: -50% 0; width: max-content; max-width: min(200px, 13vw); padding: 0.45rem 0.7rem 0.55rem; background: rgba(10, 10, 10, 0.86); border-radius: 4px; text-align: center; line-height: 1.22; }
+.route__stop > a:hover .book { transform: translateY(-8px); }
+.route__name { position: absolute; top: calc(100% + 0.9rem); left: 50%; translate: -50% 0; width: max-content; max-width: clamp(140px, 13vw, 200px); padding: 0.45rem 0.7rem 0.55rem; background: rgba(10, 10, 10, 0.86); border-radius: 4px; text-align: center; line-height: 1.22; }
 .route__name small { display: block; color: var(--yellow); font-size: 0.9rem; }
 .route__name strong { font-weight: 600; font-size: 0.98rem; }
+.route__name a { text-decoration: none; }
+.route__check { position: absolute; top: -10px; right: -10px; width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--yellow); color: var(--black); animation: appear 0.3s both; }
+.route__read { display: flex; align-items: center; gap: 0.35rem; width: max-content; min-height: 40px; margin: 0.5rem auto 0; padding: 0.3rem 0.95rem; border: 1.5px solid rgba(255, 255, 255, 0.7); border-radius: 4px; background: none; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+.route__read:hover { background: #fff; color: var(--black); }
+.route__read[aria-pressed='true'] { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+.route__progress { position: sticky; top: 68px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; padding: 0.6rem var(--gutter); background: var(--black); border-bottom: 1px solid #444; line-height: 1.35; }
+.route__progress strong { margin-right: 0.6rem; font-weight: 900; font-size: 1.3rem; letter-spacing: -0.02em; }
+.route__progress span { color: var(--soft); }
+.route__progress .btn { flex: none; min-height: 44px; }
+.route__progress i { position: absolute; left: 0; bottom: -1px; height: 4px; background: var(--yellow); transition: width 0.6s var(--ease); }
+.share { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1px solid #444; border-radius: 8px; background: var(--tint); color: #fff; }
+.share::backdrop { background: rgba(0, 0, 0, 0.8); }
+.share__body { display: grid; gap: 1rem; padding: 1.2rem; justify-items: center; text-align: center; }
+.share h2 { font-weight: 900; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.03em; }
+.share img, .share__wait { width: auto; height: min(56dvh, 620px); aspect-ratio: 9 / 16; border-radius: 4px; }
+.share__wait { display: grid; place-items: center; background: var(--black); color: var(--soft); }
+.share .actions { justify-content: center; }
 .route__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 3rem; padding: 1.6rem var(--gutter) 0; border-top: 1px solid #444; }
 .route__foot h3 { font-weight: 900; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); line-height: 1.05; letter-spacing: -0.03em; }
 .route__foot p { margin-top: 0.5rem; color: var(--soft); }
@@ -359,7 +376,11 @@ button, input { font: inherit; color: inherit; }
   .route__tabs button + button { border-top: 1px solid #444; }
   .route__name { top: 50%; left: calc(100% + 0.8rem); translate: 0 -50%; width: 42vw; max-width: 190px; text-align: left; }
   .is-right .route__name { left: auto; right: calc(100% + 0.8rem); text-align: right; }
+  .route__read { margin-inline: 0; }
+  .is-right .route__read { margin-left: auto; }
   .route__foot .btn { width: 100%; }
+  .route__progress strong { display: block; font-size: 1.15rem; }
+  .route__progress span { display: block; font-size: 0.95rem; }
   .group-head { min-height: 300px; align-items: start; padding-block: 1.8rem; }
   .group-head .planet { right: -30vw; top: 34%; width: 110vw; }
   .group-head .planet:nth-of-type(2):not(:last-of-type) { right: 74vw; top: 66%; width: 18vw; }
