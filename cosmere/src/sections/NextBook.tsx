@@ -7,6 +7,7 @@ import { cosmos } from '../data/cosmos';
 import { allStops, bookOf, questions, recommend } from '../data/quiz';
 import { linkTo, stopId } from '../data/routes';
 import { getThumb } from '../data/thumbs';
+import { countVisit } from '../lib/host';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useRead } from '../hooks/useRead';
 
@@ -29,6 +30,8 @@ export default function NextBook() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     heading.current?.focus({ preventScroll: true });
   }, [step]);
+
+  useEffect(() => { if (step === STEPS) countVisit('/proximo-livro/resultado'); }, [step]);
 
   const go = (to: number) => { moved.current = true; setStep(to); };
   const answer = (option: number) => {

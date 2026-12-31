@@ -1,20 +1,15 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { framed, HOST, tellHost as send } from '../lib/host';
 import { useLocalStorage } from './useLocalStorage';
 
-/**
- * Página que mostra este site numa moldura no endereço divulgado. Alguns navegadores apagam o que
- * um site guarda dentro de moldura, então a lista também fica guardada na página de fora.
- */
-const HOST = 'https://campanhas.grupoediouro.com';
-
+// Alguns navegadores apagam o que um site guarda dentro de moldura. Por isso a lista também
+// fica guardada na página de fora.
 /** Livros que a pessoa marcou como lidos. Fica só no aparelho dela. */
 export function useRead() {
   const [stored, setRead] = useLocalStorage<string[]>('cosmere:lidos', []);
   const read = Array.isArray(stored) ? stored : [];
   const latest = useRef(read);
   latest.current = read;
-  const framed = window.parent !== window;
-  const send = useCallback((message: object) => { if (framed) window.parent.postMessage(message, HOST); }, [framed]);
 
   useEffect(() => {
     if (!framed) return undefined;
@@ -27,7 +22,7 @@ export function useRead() {
     window.addEventListener('message', receive);
     send({ type: 'cosmere:pedir' });
     return () => window.removeEventListener('message', receive);
-  }, [framed, send, setRead]);
+  }, [setRead]);
 
   const toggle = (id: string) => {
     const next = read.includes(id) ? read.filter((x) => x !== id) : [...read, id];

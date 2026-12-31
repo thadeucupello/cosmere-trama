@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Stop } from '../data/routes';
+import { countVisit } from '../lib/host';
 import { drawJourney } from '../lib/journeyImage';
 
 interface Props { stops: Stop[]; read: string[]; onClose: () => void }
@@ -14,6 +15,8 @@ export default function ShareJourney({ stops, read, onClose }: Props) {
   const [art, setArt] = useState<{ file: File; url: string } | null>(null);
   const [note, setNote] = useState('');
   const canShare = !!art && !!navigator.canShare?.({ files: [art.file] });
+
+  useEffect(() => countVisit('/jornada/compartilhar'), []);
 
   useEffect(() => {
     const el = dialog.current!;
