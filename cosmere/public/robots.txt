@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cosmere.editoratrama.com.br/sitemap.xml
+Sitemap: https://cosmere-trama.vercel.app/sitemap.xml

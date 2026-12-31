@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://cosmere.editoratrama.com.br';
+const SITE_URL = 'https://cosmere-trama.vercel.app';
 const DEFAULT_IMAGE = `${SITE_URL}/og-cosmere.jpg`;
 
 function setMeta(selector: string, attribute: 'content' | 'href', value: string) {

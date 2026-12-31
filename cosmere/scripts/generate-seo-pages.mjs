@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const rootDir = fileURLToPath(new URL('..', import.meta.url));
 const distDir = join(rootDir, 'dist');
 const templatePath = join(distDir, 'index.html');
-const siteUrl = 'https://cosmere.editoratrama.com.br';
+const siteUrl = 'https://cosmere-trama.vercel.app';
 const defaultImage = `${siteUrl}/og-cosmere.jpg`;
 
 const pages = [
