@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import QuizInvite from '../components/QuizInvite';
 import RouteMap from '../cosmos/RouteMap';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { PathId } from '../types';
@@ -24,7 +23,6 @@ export default function PathSelector() {
       <div className="wrap">
         <h2 className="title title--xl">Por onde você quer começar?</h2>
         <p className="lead">Não existe uma única porta de entrada. Escolha uma rota e veja por quais mundos ela passa.</p>
-        <QuizInvite />
       </div>
       <RouteMap selected={selectedPath} onSelect={choosePath} />
     </section>

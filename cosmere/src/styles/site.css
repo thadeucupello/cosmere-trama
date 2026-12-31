@@ -193,6 +193,12 @@ button, input { font: inherit; color: inherit; }
 @keyframes travel { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* ── Teste: próximo livro ── */
+.quiz-band { overflow: hidden; background: var(--tint); color: #fff; }
+.quiz-band .wrap { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(3rem, 5vw, 4.5rem); }
+.quiz-band .btn { margin-top: 1.6rem; }
+.quiz-band__planets { display: flex; align-items: center; justify-content: center; }
+.quiz-band__planets .planet { flex: none; width: 48%; height: auto; margin-inline: -5%; }
+.quiz-band__planets .planet:nth-child(2) { z-index: 1; width: 60%; }
 .quiz-invite { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: 1.6rem; }
 .quiz { position: relative; isolation: isolate; overflow: clip; display: grid; min-height: calc(100svh - 68px); background: var(--black); color: #fff; }
 .quiz .stars { z-index: -2; }
@@ -442,6 +448,9 @@ button, input { font: inherit; color: inherit; }
   .poster-hero__moon--b { width: 18vw; top: 46vw; }
 }
 @media (max-width: 760px) {
+  .quiz-band .wrap { grid-template-columns: 1fr; }
+  .quiz-band__planets { order: -1; }
+  .quiz-band .btn { width: 100%; }
   .quiz__planet { top: auto; bottom: -30vw; right: -34vw; width: 105vw; translate: none; }
   .quiz__steps i { width: 22px; }
   .quiz__shelf { grid-template-columns: repeat(4, 1fr); gap: 1rem 0.8rem; }

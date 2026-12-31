@@ -13,6 +13,7 @@ export const menuGroups = [
     title: 'Leitura',
     links: [
       { to: '/jornada', label: 'Por onde começar' },
+      { to: '/proximo-livro', label: 'Próximo livro' },
       { to: '/biblioteca', label: 'Livros' },
       { to: '/arquivos', label: 'Guias' },
     ],
