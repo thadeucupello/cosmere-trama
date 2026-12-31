@@ -1,0 +1,129 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { books } from '../data/books';
+import { readingPaths } from '../data/content';
+import { cosmos } from '../data/cosmos';
+import { routePrompt, routes, type Stop } from '../data/routes';
+import { getThumb } from '../data/thumbs';
+import type { PathId } from '../types';
+import Planet from './Planet';
+import { prefersStill } from './renderer';
+import Stars from './Stars';
+
+interface Props { selected: PathId | null; onSelect: (id: PathId) => void }
+
+const linkTo = (stop: Stop) => {
+  const world = books.find((b) => b.id === stop.bookId)!.world;
+  return `/${world === 'secret-projects' ? 'projetos-secretos' : world}#${stop.bookId}`;
+};
+
+/** Posição das paradas: onda na horizontal em telas largas, zigue-zague vertical no celular. */
+function layout(stops: Stop[], W: number) {
+  const phone = W < 760;
+  const n = stops.length;
+  const row = 196;
+  const H = phone ? row * n + 24 : Math.min(620, Math.max(500, W * 0.42));
+  const cover = phone ? 88 : Math.min(150, (W / n) * 0.52);
+  const points = stops.map((_, i) => (phone
+    ? { x: W * (i % 2 ? 0.7 : 0.3), y: row * (i + 0.5) + 12 }
+    : { x: (W * (i + 0.5)) / n, y: H * (i % 2 ? 0.55 : 0.34) }));
+
+  const planets: { kind: Stop['planet']; x: number; y: number; size: number; key: string }[] = [];
+  for (let i = 0; i < n;) {
+    let j = i;
+    while (j + 1 < n && stops[j + 1].planet === stops[i].planet) j += 1;
+    const group = points.slice(i, j + 1);
+    const count = group.length;
+    planets.push({
+      kind: stops[i].planet,
+      key: `${stops[i].planet}-${i}`,
+      x: count > 1 && phone ? W / 2 : group.reduce((s, p) => s + p.x, 0) / count,
+      y: group.reduce((s, p) => s + p.y, 0) / count,
+      size: phone ? Math.min(W * 1.15, count > 1 ? row * count * 0.98 : 205) : Math.min(H * 1.12, (W / n) * (count > 1 ? count * 0.92 : 1.1)),
+    });
+    // Uma saga inteira no mesmo mundo: o planeta vira o horizonte de todas as paradas.
+    if (count > 3 && !phone) {
+      const world = planets[planets.length - 1];
+      world.size = W * 1.12;
+      world.y = world.size / 2 + H * 0.07;
+    }
+    i = j + 1;
+  }
+
+  const line = points.map((p, i) => {
+    if (!i) return `M${p.x} ${p.y}`;
+    const q = points[i - 1];
+    return phone
+      ? `C${q.x} ${(q.y + p.y) / 2} ${p.x} ${(q.y + p.y) / 2} ${p.x} ${p.y}`
+      : `C${(q.x + p.x) / 2} ${q.y} ${(q.x + p.x) / 2} ${p.y} ${p.x} ${p.y}`;
+  }).join('');
+  return { H, cover, points, planets, line, phone };
+}
+
+/** Escolha da jornada: cada rota liga os planetas, e cada livro é uma parada. */
+export default function RouteMap({ selected, onSelect }: Props) {
+  const [view, setView] = useState<PathId>(selected ?? 'aventura');
+  const [width, setWidth] = useState(0);
+  const map = useRef<HTMLDivElement>(null);
+  const path = readingPaths.find((p) => p.id === view)!;
+  const stops = routes[view];
+  const chosen = selected === view;
+
+  useEffect(() => {
+    const resize = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
+    resize.observe(map.current!);
+    return () => resize.disconnect();
+  }, []);
+
+  const plan = width ? layout(stops, width) : null;
+
+  return (
+    <div className="route">
+      <div className="route__tabs" role="group" aria-label="Escolha uma rota">
+        {readingPaths.map((p) => (
+          <button key={p.id} type="button" aria-pressed={view === p.id} onClick={() => setView(p.id)}>
+            {routePrompt[p.id]}{selected === p.id && <span> (sua jornada)</span>}
+          </button>
+        ))}
+      </div>
+
+      <div className="route__map" ref={map} style={{ height: plan?.H ?? 560 }}>
+        <Stars />
+        {plan && (
+          <div key={view}>
+            {plan.planets.map((p) => (
+              <div key={p.key} className="route__planet" style={{ left: p.x, top: p.y, width: p.size * 1.25 }}><Planet kind={p.kind} max={p.size > 760 ? 1300 : 760} light={[-0.6, 0.65, 0.35]} /></div>
+            ))}
+            <svg className="route__line" width={width} height={plan.H} aria-hidden="true">
+              <path className="route__track" d={plan.line} />
+              <path className="route__trail" d={plan.line} pathLength={1} />
+              {!prefersStill() && <circle r="6"><animateMotion dur={`${stops.length * 2.6}s`} repeatCount="indefinite" path={plan.line} /></circle>}
+            </svg>
+            <ol>
+              {stops.map((stop, i) => (
+                <li key={stop.bookId} className={`route__stop ${plan.phone ? (i % 2 ? 'is-right' : 'is-left') : ''}`}
+                  style={{ left: plan.points[i].x, top: plan.points[i].y, width: plan.cover, animationDelay: `${0.15 + i * 0.16}s` }}>
+                  <Link to={linkTo(stop)}>
+                    <img className="book" src={getThumb(stop.thumb ?? stop.bookId)} alt="" width={360} height={568} />
+                    <span className="route__name">
+                      <small>{i + 1}. {cosmos.find((w) => w.id === stop.planet)!.name}</small>
+                      <strong>{stop.label}</strong>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+
+      <div className="route__foot" aria-live="polite">
+        <div>
+          <h3>{path.title}</h3>
+          <p>{path.tagline} Primeiro livro: <strong>{path.firstBook}</strong>.</p>
+        </div>
+        <button type="button" className="btn" onClick={() => onSelect(view)} aria-pressed={chosen}>{chosen ? 'Jornada escolhida' : 'Escolher esta jornada'}</button>
+      </div>
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import ReadingPathRow from '../components/ReadingPathRow';
+import RouteMap from '../cosmos/RouteMap';
 import { readingPaths } from '../data/content';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -36,13 +36,11 @@ export default function ReadingJourney() {
         </div></section>
       )}
 
-      <section className="band band--paper"><div className="wrap">
-        <div id="reading-routes" className="paths paths--steps">
-          {readingPaths.map((path) => (
-            <ReadingPathRow key={path.id} path={path} showSteps selected={selectedPath === path.id}
-              onSelect={() => { setSelectedPath(path.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
-          ))}
+      <section className="band band--paper route-band">
+        <div id="reading-routes">
+          <RouteMap selected={selectedPath} onSelect={(id) => { setSelectedPath(id); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
         </div>
+        <div className="wrap">
         <div className="notice">
           <strong>As conexões aparecem durante o caminho.</strong>
           <p>

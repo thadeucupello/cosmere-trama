@@ -33,6 +33,8 @@ O site segue as artes do **guia de leitura** da Trama:
   `src/cosmos/renderer.ts`.
 - **Uma cor por mundo**, em `src/data/theme.ts` (também define os pôsteres da
   página inicial).
+- **Rotas de leitura** entre os planetas: paradas em `src/data/routes.ts`, desenho em
+  `src/cosmos/RouteMap.tsx`.
 - **Títulos do tamanho da tela** em Inter Black (`src/ui/Fit.tsx`). O valor `em`
   é a largura da palavra; ao criar um título novo, ajuste até ocupar a linha.
 - **Capas como protagonistas**, sobre cor chapada ou branco.

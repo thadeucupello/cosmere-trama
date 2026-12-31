@@ -16,8 +16,9 @@ export default function CosmereSystem() {
   const stage = useRef<HTMLDivElement>(null);
   const lines = useRef<HTMLCanvasElement>(null);
   const planets = useRef<(HTMLButtonElement | null)[]>([]);
+  const title = useRef<HTMLSpanElement>(null);
   const labels = useRef<(HTMLSpanElement | null)[]>([]);
-  const sim = useRef({ angle: 0.5, speed: 0, zoom: cosmos.map(() => 0), sel: -1, hover: -1, playing: true, drag: false, moved: 0, x: 0 });
+  const sim = useRef({ angle: 0.5, speed: 0, zoom: cosmos.map(() => 0), sel: -1, hover: -1, playing: true, drag: false, moved: 0, x: 0, side: cosmos.map(() => 0), labelY: cosmos.map(() => 0) });
   const [sel, setSel] = useState(-1);
   const [playing, setPlaying] = useState(true);
   const world = sel >= 0 ? cosmos[sel] : null;
@@ -32,6 +33,8 @@ export default function CosmereSystem() {
     const still = prefersStill();
     let W = 0;
     let H = 0;
+    let word = { left: 0, right: 0, top: 0, bottom: 0 };
+    let half: number[] = [];
     let frame = 0;
     let last = 0;
     const dpr = Math.min(devicePixelRatio, 2);
@@ -40,6 +43,12 @@ export default function CosmereSystem() {
       H = box.clientHeight;
       lines.current!.width = W * dpr;
       lines.current!.height = H * dpr;
+      const a = box.getBoundingClientRect();
+      const b = title.current!.getBoundingClientRect();
+      const mid = (b.top + b.bottom) / 2 - a.top;
+      const cap = parseFloat(getComputedStyle(title.current!).fontSize) * 0.37;
+      word = { left: b.left - a.left, right: b.right - a.left, top: mid - cap, bottom: mid + cap };
+      half = labels.current.map((el) => el!.offsetWidth / 2);
     };
 
     const tick = (now: number) => {
@@ -109,14 +118,28 @@ export default function CosmereSystem() {
         canvas.classList.toggle('is-flat', !ok);
 
         const label = labels.current[i]!;
-        label.style.transform = `translate(${Math.max(34, Math.min(W - 34, x))}px, ${y + size / 2 + 4}px) translateX(-50%)`;
-        label.style.opacity = String(Math.max(0, 1 - near * 1.6));
+        // O nome fica abaixo do planeta na frente e acima dele atrás, sempre fora do título.
+        const lx = Math.max(half[i] + 8, Math.min(W - half[i] - 8, x));
+        const below = depth > 0;
+        const was = s.side[i];
+        s.side[i] = was === 0 || still ? (below ? 1 : -1) : Math.max(-1, Math.min(1, was + (below ? 1 : -1) * dt * 5));
+        const down = s.side[i] > 0;
+        const crosses = lx + half[i] > word.left - 6 && lx - half[i] < word.right + 6;
+        const r = size / 2;
+        const aim = down
+          ? Math.max(y + r + 4, crosses && y + r + 4 > word.top - 24 ? word.bottom + 8 : -Infinity)
+          : Math.min(y - r - 24, crosses && y - r < word.bottom + 8 ? word.top - 28 : Infinity);
+        const flipped = was === 0 || was > 0 !== down;
+        s.labelY[i] = flipped || s.drag || still ? aim : s.labelY[i] + (aim - s.labelY[i]) * Math.min(1, dt * 9);
+        label.style.transform = `translate(${lx - half[i]}px, ${s.labelY[i]}px)`;
+        label.style.opacity = String(Math.max(0, 1 - near * 1.6) * Math.abs(s.side[i]));
       });
     };
 
     const resize = new ResizeObserver(measure);
     resize.observe(box);
     measure();
+    document.fonts?.ready.then(measure);
     const seen = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
       if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(tick); }
@@ -152,7 +175,7 @@ export default function CosmereSystem() {
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}>
       <Stars />
       <canvas className="system__lines" ref={lines} aria-hidden="true" />
-      <h1 className="system__title"><span className="sr">Descubra a </span>Cosmere</h1>
+      <h1 className="system__title"><span className="sr">Descubra a </span><span ref={title}>Cosmere</span></h1>
 
       <div role="group" aria-label="Mundos da Cosmere">
         {cosmos.map((w, i) => (
@@ -190,7 +213,7 @@ export default function CosmereSystem() {
         </div>
       ) : (
         <div className="system__nav system__nav--idle">
-          <p>Toque em um mundo ou arraste para girar</p>
+          <p>Toque em um mundo ou arraste</p>
           <button type="button" onClick={toggle} aria-label={playing ? 'Pausar o movimento' : 'Retomar o movimento'}>{playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}</button>
         </div>
       )}

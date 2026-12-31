@@ -3,6 +3,9 @@ import type { CSSProperties } from 'react';
 import BookCard from '../components/BookCard';
 import { books } from '../data/books';
 import { worldColor } from '../data/theme';
+import Planet from '../cosmos/Planet';
+import type { PlanetKind } from '../cosmos/renderer';
+import Stars from '../cosmos/Stars';
 import Fit from '../ui/Fit';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -153,7 +156,10 @@ export default function TramaLibrary() {
 
       {filteredByWorld.map((group) => group.books.length > 0 && (
         <section key={group.world} style={{ '--world': worldColor[group.world] } as CSSProperties}>
-          <div className="band--world group-head"><div className="wrap">
+          <div className="group-head">
+            <Stars />
+            {(group.world === 'secret-projects' ? ['canticle', 'komashi', 'lumar'] : [group.world]).map((kind) => <Planet key={kind} kind={kind as PlanetKind} max={900} light={[-0.75, 0.6, 0.25]} />)}
+            <div className="wrap">
             <h2 className="title title--xl">{group.heading}</h2><p className="lead">{group.description}</p>
           </div></div>
           <div className="band band--paper"><div className="wrap">

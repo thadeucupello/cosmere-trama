@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import ReadingPathRow from '../components/ReadingPathRow';
-import { readingPaths } from '../data/content';
+import RouteMap from '../cosmos/RouteMap';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import type { PathId } from '../types';
 
@@ -23,13 +22,9 @@ export default function PathSelector() {
     <section id="caminho" className="band band--paper" aria-label="Por onde você quer começar">
       <div className="wrap">
         <h2 className="title title--xl">Por onde você quer começar?</h2>
-        <p className="lead">Não existe uma única porta de entrada. Escolha o tipo de história que mais chama você.</p>
-        <div className="paths">
-          {readingPaths.map((path) => (
-            <ReadingPathRow key={path.id} path={path} selected={selectedPath === path.id} onSelect={() => choosePath(path.id)} />
-          ))}
-        </div>
+        <p className="lead">Não existe uma única porta de entrada. Escolha uma rota e veja por quais mundos ela passa.</p>
       </div>
+      <RouteMap selected={selectedPath} onSelect={choosePath} />
     </section>
   );
 }
