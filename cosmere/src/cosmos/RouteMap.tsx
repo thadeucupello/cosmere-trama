@@ -83,9 +83,15 @@ const Check = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
+/** Rota pedida no endereço, ex.: /jornada?rota=completo (usado no link divulgado). */
+const routeInAddress = () => {
+  const id = new URLSearchParams(window.location.search).get('rota');
+  return Object.keys(routes).includes(id ?? '') ? (id as PathId) : null;
+};
+
 /** Escolha da jornada: cada rota liga os planetas, e cada livro é uma parada. */
 export default function RouteMap({ selected, onSelect }: Props) {
-  const [view, setView] = useState<PathId>(selected ?? 'aventura');
+  const [view, setView] = useState<PathId>(() => routeInAddress() ?? selected ?? 'aventura');
   const [width, setWidth] = useState(0);
   const map = useRef<HTMLDivElement>(null);
   const path = readingPaths.find((p) => p.id === view)!;
