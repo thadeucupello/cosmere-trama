@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { readingPaths } from '../data/content';
 import { cosmos } from '../data/cosmos';
 import { linkTo, routePrompt, routes, stopId, type Stop } from '../data/routes';
+import { readingTotal } from '../data/pages';
 import { getThumb } from '../data/thumbs';
 import ShareJourney from '../components/ShareJourney';
 import { useRead } from '../hooks/useRead';
@@ -93,6 +94,7 @@ export default function RouteMap({ selected, onSelect }: Props) {
   const { read, toggle } = useRead();
   const [sharing, setSharing] = useState(false);
   const done = stops.filter((s) => read.includes(stopId(s))).length;
+  const total = readingTotal(stops.map(stopId).filter((id) => read.includes(id)));
   const next = stops.find((s) => !read.includes(stopId(s)));
 
   useEffect(() => {
@@ -117,7 +119,7 @@ export default function RouteMap({ selected, onSelect }: Props) {
         <div aria-live="polite">
           {done === 0
             ? <p><strong>Já leu algum?</strong> <span>Toque em “Já li” e acenda os planetas do seu mapa.</span></p>
-            : <p><strong>{done} de {stops.length} livros</strong> <span>{next ? `Próximo: ${next.label}` : 'Você completou esta jornada.'}</span></p>}
+            : <p><strong>{done} de {stops.length} livros</strong> <span className="route__pages">{total.pages} páginas<em>, cerca de {total.hours} horas</em></span> <span>{next ? `Próximo: ${next.label}` : 'Você completou esta jornada.'}</span></p>}
         </div>
         {done > 0 && <button type="button" className="btn" onClick={() => setSharing(true)}>Compartilhar</button>}
         <i style={{ width: `${(done / stops.length) * 100}%` }} />

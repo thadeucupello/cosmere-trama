@@ -1,6 +1,7 @@
 import logo from '../assets/logos/trama-logo-yellow.png';
 import { drawPlanet, HALO } from '../cosmos/renderer';
 import { stopId, type Stop } from '../data/routes';
+import { readingTotal } from '../data/pages';
 import { getThumb } from '../data/thumbs';
 
 const W = 1080;
@@ -41,8 +42,8 @@ export async function drawJourney(stops: Stop[], read: string[]): Promise<Blob> 
   const n = stops.length;
   const lanes = n > 9 ? 4 : 2;
   const perLane = Math.ceil(n / lanes);
-  const top = 590;
-  const laneH = 970 / lanes;
+  const top = 575;
+  const laneH = 920 / lanes;
   const isRead = stops.map((s) => read.includes(stopId(s)));
   const laneOf = (i: number) => Math.floor(i / perLane);
   const inLane = (lane: number) => Math.min(perLane, n - lane * perLane);
@@ -126,10 +127,14 @@ export async function drawJourney(stops: Stop[], read: string[]): Promise<Blob> 
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
 
   const done = isRead.filter(Boolean).length;
-  text(String(done), m, 1712, '900 150px', YELLOW);
-  const after = m + ctx.measureText(String(done)).width + 28;
-  text(`de ${n} livros`, after, 1652, '900 56px');
-  text(done === n ? 'Jornada completa' : 'e a viagem continua', after, 1710, '300 46px');
+  const total = readingTotal(stops.map(stopId).filter((id) => read.includes(id)));
+  text(total.pages, m - 4, 1642, '900 150px', YELLOW);
+  const after = m + ctx.measureText(total.pages).width + 24;
+  ctx.font = `900 54px ${FONT}`;
+  const side = Math.min(54, Math.floor((54 * (W - m - after)) / ctx.measureText('Brandon Sanderson').width));
+  text('páginas de', after, 1642 - side * 1.12, `900 ${side}px`);
+  text('Brandon Sanderson', after, 1642, `900 ${side}px`);
+  text(`${done} de ${n} livros, cerca de ${total.hours} horas de leitura`, m, 1716, '300 40px');
   text('Monte a sua: campanhas.grupoediouro.com/cosmere', m, 1794, '600 34px');
 
   return new Promise((resolve, reject) => { canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('sem imagem'))), 'image/jpeg', 0.92); });

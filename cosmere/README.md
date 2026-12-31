@@ -276,3 +276,8 @@ O site avisa a página de fora a cada página aberta (`src/lib/host.ts`), e ela 
 visita no Vercel Analytics do projeto `ediouro`, sem cookies. Além das páginas, contam
 `/proximo-livro/resultado` e `/jornada/compartilhar`. Respostas do teste e livros
 marcados não são enviados. Quem abre pelo endereço da Vercel não é contado.
+
+## Páginas e horas de leitura
+
+`src/data/pages.ts` guarda as páginas de cada edição da Trama e o ritmo usado na
+estimativa (40 páginas por hora). Ao entrar um livro novo na jornada, inclua as páginas dele.

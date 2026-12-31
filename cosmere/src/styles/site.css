@@ -172,6 +172,8 @@ button, input { font: inherit; color: inherit; }
 .route__progress { position: sticky; top: 68px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; padding: 0.6rem var(--gutter); background: var(--black); border-bottom: 1px solid #444; line-height: 1.35; }
 .route__progress strong { margin-right: 0.6rem; font-weight: 900; font-size: 1.3rem; letter-spacing: -0.02em; }
 .route__progress span { color: var(--soft); }
+.route__pages em { font-style: normal; }
+.route__progress .route__pages { margin-right: 0.6rem; color: #fff; font-weight: 600; }
 .route__progress .btn { flex: none; min-height: 44px; }
 .route__progress i { position: absolute; left: 0; bottom: -1px; height: 4px; background: var(--yellow); transition: width 0.6s var(--ease); }
 .share { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1px solid #444; border-radius: 8px; background: var(--tint); color: #fff; }
@@ -425,6 +427,10 @@ button, input { font: inherit; color: inherit; }
   .route__foot .btn { width: 100%; }
   .route__progress strong { display: block; font-size: 1.15rem; }
   .route__progress span { display: block; font-size: 0.95rem; }
+  .route__progress .btn { padding-inline: 0.9rem; }
+  .route__progress > div { flex: 1; }
+  .route__progress span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .route__pages em { display: none; }
   .group-head { min-height: 300px; align-items: start; padding-block: 1.8rem; }
   .group-head .planet { right: -30vw; top: 34%; width: 110vw; }
   .group-head .planet:nth-of-type(2):not(:last-of-type) { right: 74vw; top: 66%; width: 18vw; }

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import QuizInvite from '../components/QuizInvite';
 import RouteMap from '../cosmos/RouteMap';
 import { readingPaths } from '../data/content';
+import { PAGES_PER_HOUR } from '../data/pages';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { usePageMeta } from '../hooks/usePageMeta';
 import type { PathId } from '../types';
@@ -51,6 +52,7 @@ export default function ReadingJourney() {
             maneiras nem sempre evidentes.
           </p>
           <p>Estas rotas são convites, não regras. Cada série conta uma história própria e pode ser lida separadamente.</p>
+          <p>As páginas são das edições da Trama. As horas são uma estimativa, no ritmo de {PAGES_PER_HOUR} páginas por hora.</p>
         </div>
       </div></section>
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Stop } from '../data/routes';
+import { readingTotal } from '../data/pages';
+import { stopId, type Stop } from '../data/routes';
 import { countVisit } from '../lib/host';
 import { drawJourney } from '../lib/journeyImage';
 
@@ -14,6 +15,7 @@ export default function ShareJourney({ stops, read, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [art, setArt] = useState<{ file: File; url: string } | null>(null);
   const [note, setNote] = useState('');
+  const total = readingTotal(stops.map(stopId).filter((id) => read.includes(id)));
   const canShare = !!art && !!navigator.canShare?.({ files: [art.file] });
 
   useEffect(() => countVisit('/jornada/compartilhar'), []);
@@ -43,7 +45,7 @@ export default function ShareJourney({ stops, read, onClose }: Props) {
     <dialog ref={dialog} className="share" aria-labelledby="share-title" onClose={onClose}
       onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}>
       <div className="share__body">
-        <h2 id="share-title">Sua jornada está pronta</h2>
+        <h2 id="share-title">Você já leu {total.pages} páginas</h2>
         {art ? <img src={art.url} alt="Mapa da sua jornada na Cosmere, com os livros já lidos em destaque" width={1080} height={1920} /> : <div className="share__wait" role="status">{note ? '' : 'Montando seu mapa'}</div>}
         {art && isApple && !note && (
           <p>{canShare ? <>Para guardar na galeria, toque no botão e escolha <strong>Salvar Imagem</strong>.</> : <>Para guardar na galeria, toque e segure a imagem e escolha <strong>Salvar em Fotos</strong>.</>}</p>
