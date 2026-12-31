@@ -1,5 +1,4 @@
 import { Outlet } from 'react-router-dom';
-import StarField from '../components/StarField';
 import Header from '../components/Header';
 import ScrollManager from '../components/ScrollManager';
 import Newsletter from '../sections/Newsletter';
@@ -14,7 +13,6 @@ export default function RootLayout() {
       </a>
 
       <ScrollManager />
-      <StarField />
       <Header />
 
       <main id="main-content">

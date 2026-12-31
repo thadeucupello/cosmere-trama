@@ -47,7 +47,7 @@ export const readingPaths: ReadingPath[] = [
       'Palavras de Radiância',
       'Sacramentadora',
       'Ritmo da Guerra',
-      'Vento e Verdade (novembro de 2026)',
+      'Vento e Verdade',
     ],
   },
   {
@@ -82,16 +82,14 @@ export const readingPaths: ReadingPath[] = [
       'Mistborn: Era Dois',
       'Mistborn: História Secreta',
       'Projetos Secretos',
-      'Vento e Verdade (novembro de 2026)',
+      'Vento e Verdade',
     ],
   },
 ];
 
 // Update this object to change the promotional highlight without touching code.
 export const campaignHighlight: CampaignHighlight = {
-  eyebrow: 'Em breve',
-  headline: 'Vento e Verdade chega em novembro de 2026',
-  description: 'O quinto volume de Relatos da Guerra das Tempestades ainda não foi lançado pela Editora Trama — fique de olho.',
-  ctaLabel: 'Saiba mais',
-  // ctaUrl: 'https://editoratrama.com.br/...' — adicione o link oficial assim que a pré-venda abrir.
+  bookId: 'stormlight-5',
+  headline: 'Vento e Verdade já chegou',
+  description: 'O quinto livro de Relatos da Guerra das Tempestades encerra o primeiro grande arco da saga, em edição dividida em dois volumes.',
 };

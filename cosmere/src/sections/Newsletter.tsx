@@ -1,5 +1,4 @@
 import { FormEvent, useState } from 'react';
-import SectionHeading from '../components/SectionHeading';
 import { NEWSLETTER_ENDPOINT, subscribeToNewsletter } from '../lib/newsletter';
 import { socialLinks } from '../data/social';
 
@@ -79,7 +78,7 @@ export default function Newsletter() {
     <NewsletterShell>
       <form className="newsletter__form" onSubmit={handleSubmit} noValidate>
         <div className="newsletter__field">
-          <label htmlFor="newsletter-email" className="visually-hidden">
+          <label htmlFor="newsletter-email" className="sr">
             Endereço de e-mail
           </label>
           <input
@@ -94,7 +93,7 @@ export default function Newsletter() {
             aria-describedby={state === 'error' ? 'newsletter-error' : undefined}
             required
           />
-          <button type="submit" className="btn btn-primary" disabled={state === 'loading'}>
+          <button type="submit" className="btn" disabled={state === 'loading'}>
             {state === 'loading' ? 'Enviando…' : 'Quero acompanhar a Cosmere'}
           </button>
         </div>
@@ -126,28 +125,13 @@ export default function Newsletter() {
 
 function NewsletterShell({ children }: { children: React.ReactNode }) {
   return (
-    <section id="newsletter" className="section newsletter" aria-label="Newsletter">
-      <div className="container newsletter__inner">
-        <span className="newsletter__symbol" aria-hidden="true">✦</span>
-        <SectionHeading
-          align="center"
-          title="Alguns segredos levam tempo para serem revelados."
-          subtitle="Receba novidades sobre lançamentos, pré-vendas e novas viagens pela Cosmere diretamente da Trama."
-        />
-
-        <ul className="newsletter__benefits" aria-label="O que você receberá">
-          <li>Novos lançamentos</li>
-          <li>Abertura de pré-vendas</li>
-          <li>Conteúdos e novidades da Cosmere</li>
-        </ul>
-
-        {children}
-
-        <div className="newsletter__ending" aria-label="Encerramento">
-          <span aria-hidden="true">✦</span>
-          <p>A jornada não termina na última página.</p>
-          <strong>Outros mundos ainda esperam por você.</strong>
+    <section id="newsletter" className="band newsletter" aria-label="Newsletter">
+      <div className="wrap split">
+        <div>
+          <h2 className="title title--xl">Receba as novidades da Trama</h2>
+          <p className="lead">Lançamentos, abertura de pré-vendas e conteúdos da Cosmere no seu e-mail.</p>
         </div>
+        <div>{children}</div>
       </div>
     </section>
   );

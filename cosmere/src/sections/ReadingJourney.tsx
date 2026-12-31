@@ -1,23 +1,15 @@
 import { useNavigate } from 'react-router-dom';
-import SectionHeading from '../components/SectionHeading';
-import ReadingPathCard from '../components/ReadingPathCard';
-import BackToMapLink from '../components/BackToMapLink';
+import ReadingPathRow from '../components/ReadingPathRow';
 import { readingPaths } from '../data/content';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { usePageMeta } from '../hooks/usePageMeta';
 import type { PathId } from '../types';
+import Fit from '../ui/Fit';
 
 export default function ReadingJourney() {
   const [selectedPath, setSelectedPath] = useLocalStorage<PathId | null>('cosmere:selected-path', null);
   const navigate = useNavigate();
   const selectedRoute = readingPaths.find((path) => path.id === selectedPath);
-
-  const chooseAnotherRoute = () => {
-    setSelectedPath(null);
-    window.requestAnimationFrame(() => {
-      document.getElementById('reading-routes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  };
 
   usePageMeta(
     'Sua Jornada | Descubra a Cosmere — Editora Trama',
@@ -25,71 +17,42 @@ export default function ReadingJourney() {
   );
 
   return (
-    <section id="jornada" className="section reading-journey" aria-label="Sua jornada de leitura">
-      <div className="container">
-        <BackToMapLink to="/" label="Voltar para o início" />
-        <SectionHeading
-          level={1}
-          align="center"
-          title="Toda jornada começa com uma escolha."
-          subtitle="Não existe uma ordem obrigatória para descobrir a Cosmere. Escolha a rota que combina com o tipo de história que você quer viver agora."
-        />
+    <div id="jornada">
+      <header className="band band--navy page-head"><div className="wrap">
+        <p className="tagline">Toda leitura começa com uma escolha</p>
+        <Fit lines={['Jornada']} em={4.76} prefix="Sua" />
+        <p className="lead">Não existe uma ordem obrigatória para descobrir a Cosmere. Escolha a rota que combina com o tipo de história que você quer viver agora.</p>
+      </div></header>
 
-        <div id="reading-routes" className="reading-journey__grid">
+      {selectedRoute && (
+        <section className="band band--yellow chosen" aria-live="polite"><div className="wrap">
+          <div>
+            <h2 className="title">Sua jornada foi escolhida. Comece por {selectedRoute.firstBook}.</h2>
+          </div>
+          <div className="actions">
+            <button type="button" className="btn" onClick={() => navigate('/biblioteca')}>Encontrar o livro</button>
+            <button type="button" className="btn btn--line" onClick={() => setSelectedPath(null)}>Escolher outra rota</button>
+          </div>
+        </div></section>
+      )}
+
+      <section className="band band--paper"><div className="wrap">
+        <div id="reading-routes" className="paths paths--steps">
           {readingPaths.map((path) => (
-            <ReadingPathCard
-              key={path.id}
-              path={path}
-              selected={selectedPath === path.id}
-              onSelect={() => setSelectedPath(path.id)}
-            />
+            <ReadingPathRow key={path.id} path={path} showSteps selected={selectedPath === path.id}
+              onSelect={() => { setSelectedPath(path.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
           ))}
         </div>
-
-        {selectedRoute && (
-          <div className="reading-journey__selection" aria-live="polite">
-            <span className="reading-journey__selection-eyebrow">Sua jornada foi escolhida</span>
-            <h2>Agora, basta abrir o primeiro livro.</h2>
-            <p>
-              Seu primeiro destino é <strong>{selectedRoute.firstBook}</strong>. A partir dele,
-              cada nova leitura revelará um pouco mais deste universo.
-            </p>
-            <div className="reading-journey__selection-actions">
-              <button type="button" className="btn btn-primary" onClick={() => navigate('/biblioteca')}>
-                Encontrar {selectedRoute.firstBook} na Biblioteca
-              </button>
-              <button type="button" className="btn btn-ghost" onClick={chooseAnotherRoute}>
-                Escolher outra rota
-              </button>
-            </div>
-          </div>
-        )}
-
-        <aside className="reading-journey__connections">
-          <span aria-hidden="true">✦</span>
-          <div>
-            <h2>As conexões aparecem durante o caminho.</h2>
-            <p>
-              Você não precisa conhecer toda a Cosmere para aproveitar cada história. Mas, quanto
-              mais mundos visitar, mais detalhes começará a reconhecer. Personagens, objetos e
-              acontecimentos atravessam essas páginas de maneiras nem sempre evidentes.
-            </p>
-          </div>
-        </aside>
-
-        <p className="reading-journey__disclaimer">
-          Estas rotas são convites, não regras. Cada série conta uma história própria e pode ser
-          lida separadamente.
-        </p>
-
-        {!selectedRoute && (
-          <div className="world-section__actions" style={{ justifyContent: 'center' }}>
-            <button type="button" className="btn btn-primary" onClick={() => navigate('/biblioteca')}>
-              Ver a biblioteca completa da Trama
-            </button>
-          </div>
-        )}
-      </div>
-    </section>
+        <div className="notice">
+          <strong>As conexões aparecem durante o caminho.</strong>
+          <p>
+            Você não precisa conhecer toda a Cosmere para aproveitar cada história. Mas, quanto mais mundos visitar,
+            mais detalhes começará a reconhecer. Personagens, objetos e acontecimentos atravessam essas páginas de
+            maneiras nem sempre evidentes.
+          </p>
+          <p>Estas rotas são convites, não regras. Cada série conta uma história própria e pode ser lida separadamente.</p>
+        </div>
+      </div></section>
+    </div>
   );
 }

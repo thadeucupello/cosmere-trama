@@ -8,13 +8,11 @@ export default function NotFoundPage() {
   );
 
   return (
-    <section className="section archive-not-found" aria-labelledby="not-found-title">
-      <div className="container">
-        <span aria-hidden="true">◇</span>
-        <p className="eyebrow">Caminho desconhecido</p>
-        <h1 id="not-found-title">Este mundo ainda não foi encontrado.</h1>
-        <p className="section-sub">Volte ao mapa e escolha uma nova rota pela Cosmere.</p>
-        <Link className="btn btn-primary" to="/">Voltar ao início</Link>
+    <section className="band band--navy page-head">
+      <div className="wrap">
+        <h1 className="title title--xl">Este mundo ainda não foi encontrado.</h1>
+        <p className="lead">A página não existe ou mudou de endereço.</p>
+        <Link className="btn" to="/">Voltar ao início</Link>
       </div>
     </section>
   );

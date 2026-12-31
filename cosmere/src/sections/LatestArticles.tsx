@@ -3,5 +3,15 @@ import ArticleCard from '../components/ArticleCard';
 import { articles } from '../data/articles';
 
 export default function LatestArticles() {
-  return <section className="section latest-archives" id="arquivos"><div className="container"><div className="latest-archives__heading"><div><p className="eyebrow">Arquivos da Cosmere</p><h2 className="section-heading">Toda jornada deixa pistas.</h2><p className="section-sub">Guias sem spoilers para escolher seu próximo mundo e compreender as conexões no seu tempo.</p></div><Link className="btn btn-ghost" to="/arquivos">Ver todos os arquivos</Link></div><div className="archive-grid">{articles.slice(0, 3).map((article) => <ArticleCard key={article.slug} article={article} />)}</div></div></section>;
+  return (
+    <section className="band band--navy" id="arquivos" aria-label="Guias de leitura">
+      <div className="wrap">
+        <div className="head-row">
+          <h2 className="title title--xl">Guias sem spoilers</h2>
+          <Link className="btn btn--line" to="/arquivos">Ver todos os arquivos</Link>
+        </div>
+        <div className="articles articles--4">{articles.slice(0, 4).map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
+      </div>
+    </section>
+  );
 }

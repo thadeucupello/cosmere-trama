@@ -10,20 +10,16 @@ interface Props {
 export default function BookPurchaseAction({ book, compact = false }: Props) {
   const retail = useRetailContext();
   const [open, setOpen] = useState(false);
-  const isWindAndTruth = book.id === 'stormlight-5';
+
+  // Título anunciado, ainda sem venda: o selo "Em breve" já informa.
+  if (book.status === 'coming-soon') return null;
 
   if (retail.isRetailMode) {
-    if (isWindAndTruth) {
-      return compact
-        ? <small>Em breve.</small>
-        : <p className="book-card__pending-note">Em breve.</p>;
-    }
-
     return (
       <div className={`retail-purchase ${compact ? 'retail-purchase--compact' : ''}`}>
         <button
           type="button"
-          className={compact ? 'retail-purchase__link' : 'btn btn-primary book-card__action'}
+          className={compact ? 'retail-purchase__link' : 'btn book-card__action'}
           aria-expanded={open}
           onClick={() => setOpen((current) => !current)}
         >
@@ -49,7 +45,7 @@ export default function BookPurchaseAction({ book, compact = false }: Props) {
   return (
     <a
       href={book.purchaseUrl}
-      className={compact ? undefined : 'btn btn-primary book-card__action'}
+      className={compact ? undefined : 'btn book-card__action'}
       target="_blank"
       rel="noreferrer"
     >

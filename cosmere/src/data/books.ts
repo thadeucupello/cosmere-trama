@@ -14,7 +14,7 @@ import coverCaminhoDosReis from '../assets/books/o-caminho-dos-reis.jpg';
 import coverPalavrasDeRadiancia from '../assets/books/palavras-de-radiancia.jpg';
 import coverSacramentadora from '../assets/books/sacramentadora.jpg';
 import coverRitmoDaGuerra from '../assets/books/ritmo-da-guerra.jpg';
-import coverWindAndTruthProvisional from '../assets/books/wind-and-truth-provisoria.jpg';
+import coverVentoEVerdade from '../assets/books/vento-e-verdade.jpg';
 import coverTress from '../assets/books/tress.jpg';
 import coverYumi from '../assets/books/yumi.jpg';
 import coverManualDoMagoFrugal from '../assets/books/manual-do-mago-frugal.jpg';
@@ -219,9 +219,9 @@ export const books: Book[] = [
     world: 'roshar',
     order: 5,
     description: 'O quinto volume reúne as jornadas, os juramentos e os conflitos construídos desde O Caminho dos Reis. Um momento decisivo para Roshar e o encerramento do primeiro grande arco de Relatos da Guerra das Tempestades.',
-    status: 'coming-soon',
-    cover: coverWindAndTruthProvisional,
-    coverIsProvisional: true,
+    status: 'published',
+    // TODO(Trama): incluir purchaseUrl com o link oficial do livro na loja.
+    cover: coverVentoEVerdade,
     featured: true,
   },
 

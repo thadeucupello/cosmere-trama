@@ -1,14 +1,9 @@
-import { useNavigate } from 'react-router-dom';
-import SectionHeading from '../components/SectionHeading';
-import MagicCard from '../components/MagicCard';
 import BookCard from '../components/BookCard';
-import BackToMapLink from '../components/BackToMapLink';
-import { getWorld } from '../data/worlds';
 import { getBooksByWorld } from '../data/books';
-import { useMarkExplored } from '../hooks/useMarkExplored';
+import { worldColor } from '../data/theme';
 import { usePageMeta } from '../hooks/usePageMeta';
+import WorldPage, { Series } from '../ui/WorldPage';
 
-const world = getWorld('roshar');
 const books = getBooksByWorld('roshar');
 
 const blocks = [
@@ -40,31 +35,26 @@ const blocks = [
 ];
 
 export default function RosharSection() {
-  const ref = useMarkExplored('roshar');
-  const navigate = useNavigate();
   usePageMeta(
     'Roshar | Descubra a Cosmere — Editora Trama',
     'Conheça Roshar, o mundo de Relatos da Guerra das Tempestades, e os livros publicados pela Trama.'
   );
 
   return (
-    <section
-      id="roshar"
-      ref={ref as React.RefObject<HTMLElement>}
-      className="section world-section world-section--roshar"
-      style={{ ['--accent' as string]: world.accent, ['--accent-soft' as string]: world.accentSoft }}
-      aria-label="Roshar"
-    >
-      <div className="container">
-        <BackToMapLink />
-        <SectionHeading
-          level={1}
-          eyebrow="O mundo de Relatos da Guerra das Tempestades"
-          title={world.name}
-          subtitle="Um mundo de pedra e tempestades, onde juramentos despertam poderes e antigas lendas começam a retornar."
-        />
-
-        <div className="world-section__intro">
+    <WorldPage
+      world="roshar"
+      anchor="roshar"
+      lines={['Roshar']}
+      em={4.05}
+      tagline="Um mundo varrido por tempestades"
+      subtitle="Um mundo de pedra, onde juramentos despertam poderes e antigas lendas começam a retornar."
+      series="Relatos da Guerra das Tempestades"
+      startId="stormlight-1"
+      coverIds={['stormlight-1']}
+      magicTitle="O que você vai encontrar"
+      magic={blocks}
+      next={{ to: '/nalthis', label: 'Nalthis', color: worldColor.nalthis }}
+      intro={<>
           <p>
             Roshar é um mundo moldado por tempestades tão violentas que transformaram sua paisagem, sua fauna e a
             maneira como seus povos vivem. Reinos disputam poder em guerras intermináveis, enquanto Espadas e
@@ -81,16 +71,9 @@ export default function RosharSection() {
             começam a deixar novos sinais. Relatos da Guerra das Tempestades é uma fantasia épica sobre guerra,
             honra, poder e pessoas quebradas tentando reconstruir a si mesmas antes que Roshar seja destruída.
           </p>
-        </div>
-
-        <div className="magic-card-grid">
-          {blocks.map((b) => (
-            <MagicCard key={b.title} {...b} />
-          ))}
-        </div>
-
-        <h3 className="world-section__subheading">Relatos da Guerra das Tempestades</h3>
-        <div className="world-section__note world-section__note--expanded">
+      </>}
+    >
+      <Series title="Relatos da Guerra das Tempestades" text={<>
           <p>
             A obra mais monumental de Brandon Sanderson foi planejada em dez volumes, divididos em dois arcos de
             cinco livros. Cada volume amplia Roshar, acompanha diferentes personagens e revela novas camadas de uma
@@ -101,36 +84,12 @@ export default function RosharSection() {
             Eshonai e Szeth. Embora cada volume tenha seus próprios conflitos, a história deve ser lida em ordem.
           </p>
           <p>
-            Em novembro de 2026, <em>Vento e Verdade</em> encerra esse primeiro grande arco. A saga continuará no
+            <em>Vento e Verdade</em> encerra esse primeiro grande arco. A saga continuará no
             futuro com outros cinco volumes e uma nova etapa da história de Roshar.
           </p>
-        </div>
-        <div className="book-journey">
-          {books.map((book) => (
-            <div key={book.id} className={book.featured ? 'book-journey__item book-journey__item--featured' : 'book-journey__item'}>
-              <BookCard book={book} />
-              {book.featured && (
-                <span className="book-journey__badge">
-                  {book.id === 'stormlight-5'
-                    ? 'Novembro de 2026'
-                    : book.status === 'coming-soon'
-                      ? 'Em breve'
-                      : 'Lançamento mais recente'}
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="world-section__actions">
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/nalthis')}>
-            Continuar jornada
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={() => navigate('/#cosmere')}>
-            Explorar outro mundo
-          </button>
-        </div>
-      </div>
-    </section>
+      </>}>
+        <div className="shelf shelf--5">{books.map((book) => <BookCard key={book.id} book={book} />)}</div>
+      </Series>
+    </WorldPage>
   );
 }

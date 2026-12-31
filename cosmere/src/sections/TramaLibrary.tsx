@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import SectionHeading from '../components/SectionHeading';
+import type { CSSProperties } from 'react';
 import BookCard from '../components/BookCard';
-import CampaignHighlight from '../components/CampaignHighlight';
-import BackToMapLink from '../components/BackToMapLink';
 import { books } from '../data/books';
+import { worldColor } from '../data/theme';
+import Fit from '../ui/Fit';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { usePageMeta } from '../hooks/usePageMeta';
 import type { Book, PathId } from '../types';
@@ -110,7 +110,6 @@ export default function TramaLibrary() {
   }, [collectionFilter, availabilityFilter]);
 
   const hasResults = filteredByWorld.some((group) => group.books.length > 0);
-  const hasActiveFilters = collectionFilter !== 'todos' || availabilityFilter !== 'todos';
 
   const showRecommendedBook = () => {
     if (!spotlight) return;
@@ -122,110 +121,48 @@ export default function TramaLibrary() {
   };
 
   return (
-    <section id="biblioteca" className="section trama-library" aria-label="Biblioteca Trama">
-      <div className="container">
-        <BackToMapLink to="/" label="Voltar para o início" />
-        <SectionHeading
-          level={1}
-          title="Uma biblioteca de mundos."
-          subtitle="Reúna suas próximas jornadas pela Cosmere. Explore as séries publicadas pela Trama, descubra por onde começar e acompanhe os próximos lançamentos."
-        />
-
-        {spotlight && (
-          <aside className="trama-library__journey" aria-label="Livro recomendado para sua jornada">
-            <span className="trama-library__journey-eyebrow">Sua jornada começa em {spotlight.destination}</span>
-            <h2>Você escolheu “{spotlight.route}”.</h2>
-            <p>
-              Seu primeiro livro é <strong>{spotlight.bookTitle}</strong>. Ele está destacado no catálogo
-              para que você possa continuar exatamente de onde parou.
-            </p>
-            <button type="button" className="btn btn-primary" onClick={showRecommendedBook}>
-              Ver meu primeiro livro
-            </button>
-          </aside>
-        )}
-
-        <CampaignHighlight />
-
-        <div className="trama-library__filter-panel">
-          <div className="trama-library__filter-group">
-            <p className="trama-library__filter-label">Explore por coleção</p>
-            <div className="trama-library__filters" role="group" aria-label="Filtrar por coleção">
-              {collectionFilters.map((filter) => (
-                <button
-                  key={filter.id}
-                  type="button"
-                  className={`filter-chip ${collectionFilter === filter.id ? 'is-active' : ''}`}
-                  aria-pressed={collectionFilter === filter.id}
-                  onClick={() => setCollectionFilter(filter.id)}
-                >
-                  {filter.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="trama-library__filter-group">
-            <p className="trama-library__filter-label">Disponibilidade</p>
-            <div className="trama-library__filters" role="group" aria-label="Filtrar por disponibilidade">
-              {availabilityFilters.map((filter) => (
-                <button
-                  key={filter.id}
-                  type="button"
-                  className={`filter-chip ${availabilityFilter === filter.id ? 'is-active' : ''}`}
-                  aria-pressed={availabilityFilter === filter.id}
-                  onClick={() => setAvailabilityFilter(filter.id)}
-                >
-                  {filter.label}
-                </button>
-              ))}
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  className="filter-chip filter-chip--reset"
-                  onClick={() => {
-                    setCollectionFilter('todos');
-                    setAvailabilityFilter('todos');
-                  }}
-                >
-                  Limpar filtros
-                </button>
-              )}
-            </div>
-          </div>
+    <div id="biblioteca">
+      <header className="band band--navy page-head"><div className="wrap">
+        <p className="tagline">Uma biblioteca de mundos</p>
+        <Fit lines={['Livros']} em={3.49} />
+        <div className="filters" role="group" aria-label="Filtrar por coleção">
+          {collectionFilters.map((f) => (
+            <button key={f.id} type="button" aria-pressed={collectionFilter === f.id} onClick={() => setCollectionFilter(f.id)}>{f.label}</button>
+          ))}
         </div>
+        <div className="filters" role="group" aria-label="Filtrar por disponibilidade">
+          {availabilityFilters.map((f) => (
+            <button key={f.id} type="button" aria-pressed={availabilityFilter === f.id} onClick={() => setAvailabilityFilter(f.id)}>{f.label}</button>
+          ))}
+        </div>
+      </div></header>
 
-        <aside className="trama-library__status-guide" aria-label="Entenda a disponibilidade dos livros">
-          <p><strong>Publicado</strong><span>Disponível na Trama</span></p>
-          <p><strong>Pré-venda</strong><span>Compra antecipada aberta</span></p>
-          <p><strong>Em breve</strong><span>Publicação anunciada, ainda sem venda individual</span></p>
-        </aside>
+      {spotlight && (
+        <aside className="band band--yellow chosen" aria-label="Livro recomendado para sua jornada"><div className="wrap">
+          <h2 className="title">Sua jornada começa em {spotlight.destination}, com {spotlight.bookTitle}.</h2>
+          <button type="button" className="btn" onClick={showRecommendedBook}>Ver meu primeiro livro</button>
+        </div></aside>
+      )}
 
-        {!hasResults && (
-          <p className="trama-library__empty">Nenhum livro corresponde a esta combinação de filtros no momento.</p>
-        )}
+      {!hasResults && (
+        <div className="band band--paper"><div className="wrap">
+          <p className="lead">Nenhum livro corresponde a esta combinação de filtros no momento.</p>
+          <button type="button" className="btn" onClick={() => { setCollectionFilter('todos'); setAvailabilityFilter('todos'); }}>Limpar filtros</button>
+        </div></div>
+      )}
 
-        {filteredByWorld.map(
-          (group) =>
-            group.books.length > 0 && (
-              <div key={group.world} className="trama-library__group">
-                <div className="trama-library__group-heading">
-                  <h2 className="trama-library__group-title">{group.heading}</h2>
-                  <p>{group.description}</p>
-                </div>
-                <div className="trama-library__grid">
-                  {group.books.map((book) => (
-                    <BookCard
-                      key={book.id}
-                      book={book}
-                      highlighted={spotlight?.bookId === book.id}
-                    />
-                  ))}
-                </div>
-              </div>
-            )
-        )}
-      </div>
-    </section>
+      {filteredByWorld.map((group) => group.books.length > 0 && (
+        <section key={group.world} style={{ '--world': worldColor[group.world] } as CSSProperties}>
+          <div className="band--world group-head"><div className="wrap">
+            <h2 className="title title--xl">{group.heading}</h2><p className="lead">{group.description}</p>
+          </div></div>
+          <div className="band band--paper"><div className="wrap">
+            <div className={group.books.length === 1 ? 'single' : `shelf ${group.books.length > 4 ? 'shelf--5' : ''}`}>
+              {group.books.map((book) => <BookCard key={book.id} book={book} highlighted={spotlight?.bookId === book.id} />)}
+            </div>
+          </div></div>
+        </section>
+      ))}
+    </div>
   );
 }

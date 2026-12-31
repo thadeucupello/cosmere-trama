@@ -23,51 +23,25 @@ necessário ser desenvolvedor para atualizar catálogo, imagens e links.
 
 ---
 
-## 0. Rodada de correções (mais recente)
+## 0. Identidade visual (redesenho)
 
-Esta rodada corrigiu:
+O site segue as artes do **guia de leitura** da Trama:
 
-- **Símbolo da Cosmere**: adicionado como marca d'água sutil e giratória no
-  Herói da página inicial (`src/sections/Hero.tsx`), usando o arquivo
-  oficial fornecido. Respeitando `prefers-reduced-motion`, a rotação para
-  quando o usuário prefere menos movimento.
+- **Uma cor por mundo**, em `src/data/theme.ts` (também define os pôsteres da
+  página inicial).
+- **Títulos do tamanho da tela** em Inter Black (`src/ui/Fit.tsx`). O valor `em`
+  é a largura da palavra; ao criar um título novo, ajuste até ocupar a linha.
+- **Capas como protagonistas**, sobre cor chapada ou branco.
+- Todo o estilo está em um arquivo: `src/styles/site.css`.
+- As páginas de mundo usam o mesmo modelo, `src/ui/WorldPage.tsx`.
+- **Livro em destaque** (faixa amarela da home): `campaignHighlight`, em
+  `src/data/content.ts`.
+- **Miniaturas da home**: `src/assets/books/thumbs/<id-do-livro>.webp`, 360 px.
 
-- **Logo oficial da Trama** integrada no cabeçalho e rodapé (versão branca,
-  proporções originais preservadas) via `src/components/TramaLogo.tsx`.
-- **Vento e Verdade**: removida qualquer comunicação de que já estaria
-  disponível; status corrigido para "Em breve", sem botão de compra.
-- **Newsletter**: e-mail e consentimento agora são obrigatórios; nenhuma
-  mensagem de sucesso falsa; integração centralizada em
-  `src/lib/newsletter.ts`.
-- **Botões "Saiba mais"**: removidos enquanto não levavam a lugar nenhum —
-  cada capa agora mostra um único CTA honesto ("Ver na loja da Trama") só
-  quando existe link oficial, ou nenhum botão quando ainda não existe.
-- **Redes sociais**: centralizadas em `src/data/social.ts`, usando apenas
-  URLs confirmadas (Instagram, X, Facebook). TikTok fica de fora até termos
-  um link oficial.
-- **O Manual do Mago Frugal**: agora aparece separado, em "Uma aventura fora
-  da Cosmere", com aviso explicativo, dentro da página de Projetos Secretos.
-- **Mapa da Cosmere**: Lumar, Komashi e Cântico agora são clicáveis e
-  mostram nome, descrição, capa do livro relacionado e botão para conhecê-lo
-  — com visual diferenciado (anel tracejado) por não terem página própria
-  dedicada, diferente de Scadrial/Roshar/Nalthis.
-- **Descrições de Lumar, Komashi e Cântico**: reescritas para bater com o
-  conteúdo real dos livros, sem spoilers.
-- **Imagem de compartilhamento (Open Graph)**: gerada e configurada em
-  `public/og-cosmere.jpg`, usando a logo oficial — antes apontava para um
-  arquivo que não existia.
+### Ainda depende da Trama
 
-### Ainda depende de você
-
-- **RD Station**: defina `NEWSLETTER_ENDPOINT` em `src/lib/newsletter.ts`
-  quando tiver o endpoint oficial.
-- **Vento e Verdade**: confirme a data de lançamento e o link oficial
-  (`src/data/content.ts` e `src/data/books.ts`, ambos já sinalizados com
-  `TODO(Trama)`).
-- **TikTok**: adicione a URL em `src/data/social.ts` quando tiver uma
-  confirmada.
-- **Capas dos dois boxes** (Wax & Wayne e Trilogia Original): atualizadas e
-  padronizadas no mesmo formato das demais capas do catálogo.
+- **Vento e Verdade**: incluir o link oficial de compra em `src/data/books.ts`.
+- **Box Wax & Wayne**: confirmar se ainda está em pré-venda.
 
 ---
 

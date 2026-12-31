@@ -1,42 +1,51 @@
-import { useNavigate } from 'react-router-dom';
-import SectionHeading from '../components/SectionHeading';
-import MagicCard from '../components/MagicCard';
 import BookCard from '../components/BookCard';
-import BackToMapLink from '../components/BackToMapLink';
-import { getWorld } from '../data/worlds';
 import { getBooksByWorld } from '../data/books';
-import { useMarkExplored } from '../hooks/useMarkExplored';
+import { worldColor } from '../data/theme';
 import { usePageMeta } from '../hooks/usePageMeta';
+import WorldPage, { Series } from '../ui/WorldPage';
 
-const world = getWorld('nalthis');
 const books = getBooksByWorld('nalthis');
 
+const magic = [
+  {
+    title: 'Respiração',
+    description: 'Cada pessoa nasce com uma parcela de energia vital que pode ser entregue a outra. Quanto mais Respirações alguém acumula, mais intensamente percebe cores, sons e o mundo ao redor.',
+  },
+  {
+    title: 'Magia BioCromática',
+    description: 'Respirações podem ser utilizadas para despertar objetos e lhes dar comandos. Cordas, tecidos e outros materiais passam a se mover como se estivessem vivos.',
+  },
+  {
+    title: 'Cor',
+    description: 'A magia consome a cor dos objetos como combustível. Depois de utilizada, o que antes era vibrante pode se tornar completamente cinzento.',
+  },
+  {
+    title: 'Retornados',
+    description: 'Pessoas que morreram de maneira extraordinária e voltaram à vida como deuses. Adorados em Hallandren, eles dependem da Respiração de outras pessoas para continuar existindo.',
+  },
+];
+
 export default function NalthisSection() {
-  const ref = useMarkExplored('nalthis');
-  const navigate = useNavigate();
   usePageMeta(
     'Nalthis | Descubra a Cosmere — Editora Trama',
     'Conheça Nalthis, o mundo de Warbreaker, e sua magia BioCromática construída sobre cor e Respiração.'
   );
 
   return (
-    <section
-      id="nalthis"
-      ref={ref as React.RefObject<HTMLElement>}
-      className="section world-section world-section--nalthis"
-      style={{ ['--accent' as string]: world.accent, ['--accent-soft' as string]: world.accentSoft }}
-      aria-label="Nalthis"
-    >
-      <div className="container">
-        <BackToMapLink />
-        <SectionHeading
-          level={1}
-          eyebrow="O mundo de Warbreaker"
-          title={world.name}
-          subtitle="Um mundo onde a vida possui cor, o poder pode ser entregue e até os deuses precisam respirar."
-        />
-
-        <div className="world-section__intro">
+    <WorldPage
+      world="nalthis"
+      anchor="nalthis"
+      lines={['Nalthis']}
+      em={4.12}
+      tagline="Uma magia feita de cores"
+      subtitle="Um mundo onde a vida possui cor, o poder pode ser entregue e até os deuses precisam respirar."
+      series="Warbreaker"
+      startId="warbreaker"
+      coverIds={['warbreaker']}
+      magicTitle="Cor, sopro e poder"
+      magic={magic}
+      next={{ to: '/projetos-secretos', label: 'Projetos Secretos', color: worldColor['secret-projects'] }}
+      intro={<>
           <p>
             Nalthis é um mundo de contrastes. De um lado está Idris, um reino austero que desconfia das cores e da
             magia. Do outro, Hallandren, uma cidade exuberante governada por deuses que morreram e retornaram à
@@ -52,29 +61,9 @@ export default function NalthisSection() {
             <em>Warbreaker: O Sopro dos Deuses</em> combina intriga política, humor, romance, religião e uma das
             magias mais visuais criadas por Brandon Sanderson.
           </p>
-        </div>
-
-        <div className="magic-card-grid">
-          <MagicCard
-            title="Respiração"
-            description="Cada pessoa nasce com uma parcela de energia vital que pode ser entregue a outra. Quanto mais Respirações alguém acumula, mais intensamente percebe cores, sons e o mundo ao redor."
-          />
-          <MagicCard
-            title="Magia BioCromática"
-            description="Respirações podem ser utilizadas para despertar objetos e lhes dar comandos. Cordas, tecidos e outros materiais passam a se mover como se estivessem vivos."
-          />
-          <MagicCard
-            title="Cor"
-            description="A magia consome a cor dos objetos como combustível. Depois de utilizada, o que antes era vibrante pode se tornar completamente cinzento."
-          />
-          <MagicCard
-            title="Retornados"
-            description="Pessoas que morreram de maneira extraordinária e voltaram à vida como deuses. Adorados em Hallandren, eles dependem da Respiração de outras pessoas para continuar existindo."
-          />
-        </div>
-
-        <h3 className="world-section__subheading">Warbreaker: O Sopro dos Deuses</h3>
-        <div className="world-section__note world-section__note--expanded">
+      </>}
+    >
+      <Series title="Warbreaker: O Sopro dos Deuses" text={<>
           <p>
             Duas irmãs separadas por um tratado. Um Rei-Deus envolto em silêncio. Uma corte de divindades que não
             sabe por que retornou à vida. Em uma cidade onde poder, cor e Respiração podem ser negociados, cada
@@ -85,31 +74,21 @@ export default function NalthisSection() {
             lida de forma independente, mas suas conexões ganham importância especial para quem também percorre
             Roshar.
           </p>
-        </div>
-        <div className="book-timeline book-timeline--single">
-          {books.map((book) => (
-            <BookCard key={book.id} book={book} />
-          ))}
-        </div>
-
-        <aside className="world-section__future-note" aria-label="O futuro de Nalthis">
-          <span className="world-section__future-eyebrow">Próximo horizonte</span>
-          <h3>O futuro de Nalthis</h3>
-          <p>
+      </>}>
+        <div className="single">
+          {books.map((book) => <BookCard key={book.id} book={book} />)}
+          <aside className="notice" aria-label="O futuro de Nalthis">
+            <strong>O futuro de Nalthis</strong>
+            <p>
             A história de <em>Warbreaker</em> termina neste volume, mas Nalthis ainda guarda outros segredos.
             Brandon Sanderson planeja retornar a esse mundo em uma continuação provisoriamente intitulada
             <em> Nightblood</em>, que deverá ampliar algumas das histórias, personagens e perguntas deixadas pelo
             primeiro livro.
           </p>
           <p>O projeto ainda não foi escrito e não possui data de lançamento confirmada.</p>
-        </aside>
-
-        <div className="world-section__actions">
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/projetos-secretos')}>
-            Continuar jornada
-          </button>
+          </aside>
         </div>
-      </div>
-    </section>
+      </Series>
+    </WorldPage>
   );
 }

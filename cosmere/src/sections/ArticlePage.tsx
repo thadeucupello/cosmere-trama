@@ -11,49 +11,42 @@ export default function ArticlePage() {
   const article = getArticle(slug);
   usePageMeta(article ? `${article.title} | Arquivos da Cosmere` : 'Arquivo não encontrado | A Cosmere', article?.excerpt);
 
-  if (!article) return <section className="section archive-not-found"><div className="container"><span>◇</span><h1>Este arquivo ainda não foi encontrado.</h1><Link className="btn btn-primary" to="/arquivos">Voltar aos arquivos</Link></div></section>;
+  if (!article) return <section className="band band--navy page-head"><div className="wrap"><h1 className="title title--xl">Este arquivo ainda não foi encontrado.</h1><Link className="btn" to="/arquivos">Voltar aos arquivos</Link></div></section>;
 
   const relatedBooks = article.relatedBookIds.map((id) => books.find((book) => book.id === id)).filter((book): book is NonNullable<typeof book> => Boolean(book));
   const relatedArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
 
   return (
-    <div className="article-page">
-      <header className="article-header section"><div className="container article-header__inner">
-        <Link className="back-to-map" to="/arquivos">← Todos os arquivos</Link>
-        <p className="eyebrow">{article.eyebrow}</p><h1>{article.title}</h1><p className="article-header__dek">{article.excerpt}</p>
-        <div className="article-header__meta"><span>Por Editora Trama</span><span>{article.publishedAt}</span><span>{article.readingTime}</span></div>
+    <div className="article">
+      <header className="band band--navy article__head"><div className="wrap">
+        <div>
+          <Link className="back" to="/arquivos">Todos os arquivos</Link>
+          <h1 className="title title--xl">{article.title}</h1>
+          <p className="lead">{article.excerpt}</p>
+          <p className="article__meta">Por Editora Trama, {article.publishedAt}. {article.readingTime}.</p>
+        </div>
         {article.heroImage && (
-          <figure className="article-hero-visual">
-            <div className={`article-hero-visual__frame ${article.heroFit === 'contain' ? 'is-contained' : ''} ${article.heroFit === 'document' ? 'is-document' : ''}`}>
-              {article.heroFit === 'contain' && <img className="article-hero-visual__backdrop" src={article.heroImage} alt="" aria-hidden="true" />}
-              <img className="article-hero-visual__main" src={article.heroImage} alt={article.heroAlt ?? ''} style={{ objectPosition: article.heroPosition }} />
-              <span className="article-hero-visual__archive" aria-hidden="true">ARQUIVO · {article.symbol}</span>
-            </div>
+          <figure>
+            <img src={article.heroImage} alt={article.heroAlt ?? ''} />
             {article.imageCredit && (
-              <figcaption>
-                <span>{article.imageSource}</span>
-                <span>Ilustração: <a href={article.imageCreditUrl} target="_blank" rel="noreferrer">{article.imageCredit}</a></span>
-              </figcaption>
+              <figcaption>{article.imageSource}. Ilustração: <a href={article.imageCreditUrl} target="_blank" rel="noreferrer">{article.imageCredit}</a></figcaption>
             )}
           </figure>
         )}
       </div></header>
 
-      <article className="article-body container">
-        <div className="article-body__rail" aria-hidden="true"><span>{article.symbol}</span></div>
-        <div className="article-body__content">
-          {article.blocks.map((block, index) => {
-            if (block.type === 'heading') return <h2 key={index}>{block.text}</h2>;
-            if (block.type === 'callout') return <aside key={index} className="article-callout"><span>✦</span><div><h3>{block.title}</h3><p>{block.text}</p></div></aside>;
-            if (block.type === 'spoiler') return <details key={index} className="article-spoiler"><summary><span>Conteúdo com orientação de spoiler</span><strong>{block.title}</strong></summary><p>{block.text}</p></details>;
-            return <p key={index}>{block.text}</p>;
-          })}
-          <ArticleShare title={article.title} />
-        </div>
-      </article>
+      <article className="band band--paper"><div className="wrap article__body">
+        {article.blocks.map((block, index) => {
+          if (block.type === 'heading') return <h2 key={index}>{block.text}</h2>;
+          if (block.type === 'callout') return <aside key={index} className="notice"><strong>{block.title}</strong><p>{block.text}</p></aside>;
+          if (block.type === 'spoiler') return <details key={index}><summary>{block.title} <span>(orientação de spoiler)</span></summary><p>{block.text}</p></details>;
+          return <p key={index}>{block.text}</p>;
+        })}
+        <ArticleShare title={article.title} />
+      </div></article>
 
-      <section className="section article-books"><div className="container"><p className="eyebrow">Continue a leitura</p><h2>Livros relacionados</h2><div className="related-books-grid">{relatedBooks.map((book) => <RelatedBookCard key={book.id} book={book} />)}</div></div></section>
-      <section className="section article-related"><div className="container"><p className="eyebrow">Outros arquivos</p><h2>Há mais mundos no mapa</h2><div className="archive-grid">{relatedArticles.map((item) => <ArticleCard key={item.slug} article={item} />)}</div></div></section>
+      <section className="band band--tint"><div className="wrap"><h2 className="title title--xl">Livros relacionados</h2><div className="shelf shelf--3">{relatedBooks.map((book) => <RelatedBookCard key={book.id} book={book} />)}</div></div></section>
+      <section className="band band--navy"><div className="wrap"><h2 className="title title--xl">Continue lendo</h2><div className="articles">{relatedArticles.map((item) => <ArticleCard key={item.slug} article={item} />)}</div></div></section>
     </div>
   );
 }
