@@ -21,7 +21,7 @@ float fbm(vec3 q){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(q);q=q*2.03+7.
 float ridge(vec3 q){return 1.-abs(2.*fbm(q)-1.)*1.9;}
 void main(){
  float r=length(p);
- vec3 air = kind<.5?vec3(1.,.38,.16):kind<1.5?vec3(.3,.6,1.):kind<2.5?vec3(.95,.35,.75):kind<3.5?vec3(.25,.9,.55):kind<4.5?vec3(.2,.75,1.):kind<5.5?vec3(1.,.22,.1):vec3(1.,.8,.4);
+ vec3 air = kind<.5?vec3(1.,.28,.16):kind<1.5?vec3(.95,.72,.5):kind<2.5?vec3(1.,.38,.62):kind<3.5?vec3(.25,.9,.55):kind<4.5?vec3(.2,.75,1.):kind<5.5?vec3(1.,.22,.1):vec3(.5,.95,.75);
  vec3 L=normalize(light);
  vec2 dir=p/max(r,.001);
  float side=clamp(dot(dir,L.xy)*.75+.45+L.z*.3,0.,1.);
@@ -35,21 +35,23 @@ void main(){
  vec3 q=vec3(c*t.x-s*t.z,t.y,s*t.x+c*t.z)+vec3(11.,5.,17.);
  vec3 u=q-vec3(11.,5.,17.);
  vec3 col, glow=vec3(0.);
- if(kind<.5){ // Scadrial: cinza e névoa
+ if(kind<.5){ // Scadrial: vermelho-ferrugem, cinza e névoa
   float h=fbm(q*2.6), m=fbm(vec3(q.x*2.,q.y*6.,q.z*2.)+h*2.4);
-  col=mix(vec3(.09,.04,.03),vec3(.62,.17,.06),smoothstep(.32,.6,h));
-  col=mix(col,vec3(.95,.45,.2),smoothstep(.56,.74,h));
-  col=mix(col,vec3(.86,.72,.64),smoothstep(.5,.78,m)*.7);
- }else if(kind<1.5){ // Roshar: oceano, rocha e a grande tempestade
-  float h=fbm(q*1.7+3.);
-  col=mix(vec3(.02,.09,.26),vec3(.06,.3,.62),smoothstep(.3,.52,h));
-  col=mix(col,mix(vec3(.5,.36,.24),vec3(.75,.62,.42),fbm(q*7.)),smoothstep(.53,.56,h));
+  col=mix(vec3(.1,.03,.025),vec3(.5,.11,.07),smoothstep(.3,.56,h));
+  col=mix(col,vec3(.8,.27,.17),smoothstep(.54,.74,h));
+  col=mix(col,vec3(.72,.55,.5),smoothstep(.52,.8,m)*.6);
+ }else if(kind<1.5){ // Roshar: marrom rochoso, mares estreitos e a grande tempestade
+  float h=fbm(q*1.7+3.), e=fbm(q*6.+fbm(q*4.)*2.);
+  col=mix(vec3(.2,.12,.07),vec3(.62,.44,.28),smoothstep(.28,.7,e));
+  col=mix(col,vec3(.8,.66,.47),smoothstep(.58,.8,fbm(q*3.4+6.))*.6);
+  col*=.75+.5*smoothstep(.4,.6,ridge(q*3.));
+  col=mix(vec3(.05,.13,.17),col,smoothstep(.36,.41,h));
   float w=fbm(q*2.+fbm(q*3.4)*2.6);
-  col=mix(col,vec3(.93,.97,1.),smoothstep(.52,.72,w)*.9);
- }else if(kind<2.5){ // Nalthis: faixas de cor
+  col=mix(col,vec3(.96,.94,.9),smoothstep(.57,.76,w)*.85);
+ }else if(kind<2.5){ // Nalthis: faixas de rosa e laranja
   float w=u.y*2.3+fbm(q*2.2+fbm(q*2.)*1.8)*2.6;
   float k=fract(w*.5)*4.;
-  vec3 c0=vec3(.34,.07,.36),c1=vec3(.8,.16,.42),c2=vec3(.93,.48,.24),c3=vec3(.1,.42,.5);
+  vec3 c0=vec3(.62,.08,.34),c1=vec3(.95,.26,.52),c2=vec3(1.,.5,.2),c3=vec3(1.,.62,.62);
   col=k<1.?mix(c0,c1,smoothstep(0.,1.,k)):k<2.?mix(c1,c2,smoothstep(1.,2.,k)):k<3.?mix(c2,c3,smoothstep(2.,3.,k)):mix(c3,c0,smoothstep(3.,4.,k));
   col*=.5+.95*fbm(vec3(q.x*4.,q.y*10.,q.z*4.)+fbm(q*4.)*2.);
  }else if(kind<3.5){ // Lumar: mares de esporos, cada um de uma cor
@@ -71,11 +73,11 @@ void main(){
   col=mix(vec3(.07,.02,.02),vec3(.42,.07,.05),h);
   float e=ridge(q*2.3+h);
   glow=vec3(1.,.3,.05)*smoothstep(.8,1.,e)+vec3(1.,.75,.3)*smoothstep(.95,1.,e);
- }else{ // Sel: terras antigas
+ }else{ // Sel: terras verdes e mares azul-claros
   float h=fbm(q*2.1+1.5);
-  col=mix(vec3(.05,.2,.24),vec3(.12,.42,.44),smoothstep(.3,.5,h));
-  col=mix(col,mix(vec3(.6,.42,.18),vec3(.93,.8,.5),fbm(q*6.)),smoothstep(.49,.52,h));
-  col=mix(col,vec3(1.,.97,.9),smoothstep(.56,.75,fbm(vec3(q.x*2.,q.y*5.,q.z*2.)+4.))*.7);
+  col=mix(vec3(.1,.4,.52),vec3(.32,.7,.78),smoothstep(.3,.5,h));
+  col=mix(col,mix(vec3(.16,.36,.12),vec3(.52,.72,.32),fbm(q*6.)),smoothstep(.47,.5,h));
+  col=mix(col,vec3(1.,1.,.97),smoothstep(.56,.75,fbm(vec3(q.x*2.,q.y*5.,q.z*2.)+4.))*.7);
  }
  float d=dot(n,L);
  float lit=smoothstep(-.12,.9,d);

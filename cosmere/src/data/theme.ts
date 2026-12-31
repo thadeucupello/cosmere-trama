@@ -1,10 +1,11 @@
 import type { WorldId } from '../types';
 
-// Cor de cada mundo, a mesma das artes do guia de leitura da Trama.
+// Cor simbólica de cada mundo, seguindo as sugestões atribuídas a Brandon Sanderson:
+// Scadrial vermelho-ferrugem, Roshar marrom rochoso, Nalthis rosa/laranja (e Sel verde/azul-claro, em cosmos.ts).
 export const worldColor: Record<WorldId, string> = {
-  scadrial: '#c5441f',
-  roshar: '#2a5ba6',
-  nalthis: '#652e5c',
+  scadrial: '#a83c2a',
+  roshar: '#8f6b48',
+  nalthis: '#d1437c',
   'secret-projects': '#1f5f40',
 };
 

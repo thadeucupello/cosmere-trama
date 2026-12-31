@@ -25,5 +25,5 @@ export const cosmos: CosmosWorld[] = [
     id: p.id as PlanetKind, name: p.name, teaser: teaser(p.id), color: p.color, bookId: p.bookId, to: p.to,
     orbit: place[p.id][0], size: place[p.id][1],
   })),
-  { id: 'sel', name: 'Sel', teaser: teaser('sel'), color: '#b98a35', orbit: 0.86, size: 0.95 },
+  { id: 'sel', name: 'Sel', teaser: teaser('sel'), color: '#6fae6a', orbit: 0.86, size: 0.95 },
 ];
