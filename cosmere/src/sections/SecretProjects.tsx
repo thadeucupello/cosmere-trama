@@ -24,7 +24,7 @@ export default function SecretProjects() {
       series="Lumar, Komashi e Cântico"
       startId="secret-project-1"
       coverIds={['secret-project-2', 'secret-project-1', 'secret-project-4']}
-      next={{ to: '/jornada', label: 'Sua jornada', color: '#161932' }}
+      next={{ to: '/jornada', label: 'Sua jornada', color: '#0a0a0a' }}
       intro={<>
           <p>
             Durante os anos de pandemia, Brandon Sanderson fez algo que ninguém esperava: escreveu novos livros em

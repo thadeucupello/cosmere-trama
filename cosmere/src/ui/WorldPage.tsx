@@ -5,6 +5,11 @@ import { worldColor } from '../data/theme';
 import { useMarkExplored } from '../hooks/useMarkExplored';
 import type { WorldId } from '../types';
 import Fit from './Fit';
+import Planet from '../cosmos/Planet';
+import Stars from '../cosmos/Stars';
+import type { Light, PlanetKind } from '../cosmos/renderer';
+
+const horizon: Light = [0.15, 0.95, 0.12];
 
 interface Props {
   world: WorldId;
@@ -32,7 +37,10 @@ export default function WorldPage(p: Props) {
 
   return (
     <div id={p.anchor} className="world" style={{ '--world': worldColor[p.world] } as CSSProperties}>
-      <header className="poster-hero band--world" ref={ref as RefObject<HTMLElement>}>
+      <header className="poster-hero band--black" ref={ref as RefObject<HTMLElement>}>
+        <Stars />
+        <Planet kind={p.world === 'secret-projects' ? 'lumar' : p.world as PlanetKind} className="poster-hero__planet" light={horizon} max={1400} />
+        {p.world === 'secret-projects' && <><Planet kind="komashi" className="poster-hero__moon poster-hero__moon--a" /><Planet kind="canticle" className="poster-hero__moon poster-hero__moon--b" /></>}
         <div className="wrap">
           <p className="tagline">{p.tagline}</p>
           <Fit lines={p.lines} em={p.em} />

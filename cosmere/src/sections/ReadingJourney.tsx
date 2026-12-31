@@ -18,7 +18,7 @@ export default function ReadingJourney() {
 
   return (
     <div id="jornada">
-      <header className="band band--navy page-head"><div className="wrap">
+      <header className="band band--black page-head"><div className="wrap">
         <p className="tagline">Toda leitura começa com uma escolha</p>
         <Fit lines={['Jornada']} em={4.76} prefix="Sua" />
         <p className="lead">Não existe uma ordem obrigatória para descobrir a Cosmere. Escolha a rota que combina com o tipo de história que você quer viver agora.</p>

@@ -8,7 +8,7 @@ export default function NotFoundPage() {
   );
 
   return (
-    <section className="band band--navy page-head">
+    <section className="band band--black page-head">
       <div className="wrap">
         <h1 className="title title--xl">Este mundo ainda não foi encontrado.</h1>
         <p className="lead">A página não existe ou mudou de endereço.</p>

@@ -4,7 +4,7 @@ import { articles } from '../data/articles';
 
 export default function LatestArticles() {
   return (
-    <section className="band band--navy" id="arquivos" aria-label="Guias de leitura">
+    <section className="band band--black" id="arquivos" aria-label="Guias de leitura">
       <div className="wrap">
         <div className="head-row">
           <h2 className="title title--xl">Guias sem spoilers</h2>

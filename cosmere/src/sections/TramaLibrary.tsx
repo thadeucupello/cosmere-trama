@@ -122,7 +122,7 @@ export default function TramaLibrary() {
 
   return (
     <div id="biblioteca">
-      <header className="band band--navy page-head"><div className="wrap">
+      <header className="band band--black page-head"><div className="wrap">
         <p className="tagline">Uma biblioteca de mundos</p>
         <Fit lines={['Livros']} em={3.49} />
         <div className="filters" role="group" aria-label="Filtrar por coleção">

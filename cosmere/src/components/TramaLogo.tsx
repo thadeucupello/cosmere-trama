@@ -1,4 +1,4 @@
-import logoUrl from '../assets/logos/trama-logo-white.png';
+import logoUrl from '../assets/logos/trama-logo-yellow.png';
 
 interface Props {
   size?: 'small' | 'large';

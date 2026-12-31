@@ -27,6 +27,10 @@ necessário ser desenvolvedor para atualizar catálogo, imagens e links.
 
 O site segue as artes do **guia de leitura** da Trama:
 
+- **Preto e amarelo Trama** são a base (`--black` e `--yellow` em `site.css`).
+- **Sistema de planetas** da abertura: `src/cosmos/CosmereSystem.tsx`. Mundos, órbitas e
+  tamanhos ficam em `src/data/cosmos.ts`; o desenho de cada planeta, em
+  `src/cosmos/renderer.ts`.
 - **Uma cor por mundo**, em `src/data/theme.ts` (também define os pôsteres da
   página inicial).
 - **Títulos do tamanho da tela** em Inter Black (`src/ui/Fit.tsx`). O valor `em`

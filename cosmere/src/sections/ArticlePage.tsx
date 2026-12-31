@@ -11,14 +11,14 @@ export default function ArticlePage() {
   const article = getArticle(slug);
   usePageMeta(article ? `${article.title} | Arquivos da Cosmere` : 'Arquivo não encontrado | A Cosmere', article?.excerpt);
 
-  if (!article) return <section className="band band--navy page-head"><div className="wrap"><h1 className="title title--xl">Este arquivo ainda não foi encontrado.</h1><Link className="btn" to="/arquivos">Voltar aos arquivos</Link></div></section>;
+  if (!article) return <section className="band band--black page-head"><div className="wrap"><h1 className="title title--xl">Este arquivo ainda não foi encontrado.</h1><Link className="btn" to="/arquivos">Voltar aos arquivos</Link></div></section>;
 
   const relatedBooks = article.relatedBookIds.map((id) => books.find((book) => book.id === id)).filter((book): book is NonNullable<typeof book> => Boolean(book));
   const relatedArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
 
   return (
     <div className="article">
-      <header className="band band--navy article__head"><div className="wrap">
+      <header className="band band--black article__head"><div className="wrap">
         <div>
           <Link className="back" to="/arquivos">Todos os arquivos</Link>
           <h1 className="title title--xl">{article.title}</h1>
@@ -35,7 +35,7 @@ export default function ArticlePage() {
         )}
       </div></header>
 
-      <article className="band band--paper"><div className="wrap article__body">
+      <article className="band paper"><div className="wrap article__body">
         {article.blocks.map((block, index) => {
           if (block.type === 'heading') return <h2 key={index}>{block.text}</h2>;
           if (block.type === 'callout') return <aside key={index} className="notice"><strong>{block.title}</strong><p>{block.text}</p></aside>;
@@ -46,7 +46,7 @@ export default function ArticlePage() {
       </div></article>
 
       <section className="band band--tint"><div className="wrap"><h2 className="title title--xl">Livros relacionados</h2><div className="shelf shelf--3">{relatedBooks.map((book) => <RelatedBookCard key={book.id} book={book} />)}</div></div></section>
-      <section className="band band--navy"><div className="wrap"><h2 className="title title--xl">Continue lendo</h2><div className="articles">{relatedArticles.map((item) => <ArticleCard key={item.slug} article={item} />)}</div></div></section>
+      <section className="band band--black"><div className="wrap"><h2 className="title title--xl">Continue lendo</h2><div className="articles">{relatedArticles.map((item) => <ArticleCard key={item.slug} article={item} />)}</div></div></section>
     </div>
   );
 }

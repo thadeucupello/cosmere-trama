@@ -22,7 +22,7 @@ export default function ContentHub() {
 
   return (
     <div>
-      <header className="band band--navy page-head"><div className="wrap">
+      <header className="band band--black page-head"><div className="wrap">
         <p className="tagline">Guias e contextos, sem spoilers</p>
         <Fit lines={['Arquivos']} em={5.09} />
         <ArticleCard article={featured} featured />
