@@ -63,11 +63,12 @@ export const readingPaths: ReadingPath[] = [
     steps: [
       'Mistborn: a Trilogia Original',
       'Warbreaker: O Sopro dos Deuses',
+      'Tress, a garota do Mar Esmeralda',
       'Relatos da Guerra das Tempestades, volumes 1 a 4',
-      'Mistborn: Era Dois (Wax & Wayne)',
-      'Mistborn: História Secreta',
-      'Projetos Secretos',
+      'O Homem Iluminado',
       'Vento e Verdade',
+      'Mistborn: Era Dois (Wax & Wayne) e História Secreta',
+      'Yumi e o Pintor de Pesadelos',
     ],
   },
 ];
