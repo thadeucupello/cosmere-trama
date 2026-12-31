@@ -1,35 +1,38 @@
-import { useCallback, useState } from 'react';
-import { Menu } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
-import { useActiveNavId } from '../hooks/useActiveNavId';
-import CompassNav from './CompassNav';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { menuGroups } from '../data/menu';
+import MenuLinks from './MenuLinks';
 import TramaLogo from './TramaLogo';
-
-const links = [
-  { to: '/scadrial', label: 'Scadrial' },
-  { to: '/roshar', label: 'Roshar' },
-  { to: '/nalthis', label: 'Nalthis' },
-  { to: '/projetos-secretos', label: 'Projetos Secretos' },
-  { to: '/jornada', label: 'Por onde começar' },
-  { to: '/arquivos', label: 'Guias' },
-  { to: '/biblioteca', label: 'Livros' },
-];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const activeId = useActiveNavId();
-  const close = useCallback(() => setOpen(false), []);
+  const button = useRef<HTMLButtonElement>(null);
+  const { key } = useLocation();
+
+  useEffect(() => setOpen(false), [key]);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); button.current?.focus(); } };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [open]);
 
   return (
     <header className="site-header">
       <Link to="/" className="site-header__logo" aria-label="Descubra a Cosmere, início"><TramaLogo size="small" /></Link>
       <nav className="site-header__links" aria-label="Principal">
-        {links.map((l) => <NavLink key={l.to} to={l.to}>{l.label}</NavLink>)}
+        {menuGroups.flatMap((g) => g.links).map((l) => <NavLink key={l.to} to={l.to}>{l.label}</NavLink>)}
       </nav>
-      <button type="button" className="site-header__menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
-        <Menu size={24} aria-hidden="true" /> Menu
+      <button type="button" ref={button} className="site-header__menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+        {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />} {open ? 'Fechar' : 'Menu'}
       </button>
-      <CompassNav open={open} onClose={close} activeId={activeId} />
+      {open && (
+        <>
+          <div className="menu-shade" onClick={() => setOpen(false)} />
+          <nav id="menu" className="menu" aria-label="Menu"><MenuLinks onNavigate={() => setOpen(false)} /></nav>
+        </>
+      )}
     </header>
   );
 }

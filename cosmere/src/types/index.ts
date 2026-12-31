@@ -6,7 +6,6 @@ export interface Book { id: string; title: string; originalTitle?: string; serie
 export interface World { id: WorldId; name: string; tagline: string; teaser: string; accent: string; accentSoft: string; }
 export type PathId = 'aventura' | 'epico' | 'unico' | 'completo';
 export interface ReadingPath { id: PathId; title: string; audience: string; recommendedLabel: string; tagline: string; commitment: string; symbol: string; firstBook: string; steps: string[]; }
-export interface NavItem { id: string; label: string; route: string; hash?: string; }
 export interface CampaignHighlight { bookId: string; headline: string; description: string; }
 
 export type ArticleCategory = 'comece-aqui' | 'cosmere' | 'scadrial' | 'roshar';

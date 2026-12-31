@@ -1,19 +1,4 @@
-import type { CampaignHighlight, NavItem, ReadingPath } from '../types';
-
-export const navItems: NavItem[] = [
-  { id: 'hero', label: 'Início', route: '/' },
-  { id: 'autor', label: 'Brandon Sanderson', route: '/', hash: 'autor' },
-  { id: 'cosmere', label: 'O que é a Cosmere', route: '/', hash: 'cosmere' },
-  { id: 'caminho', label: 'Por onde começar', route: '/', hash: 'caminho' },
-  { id: 'scadrial', label: 'Scadrial', route: '/scadrial' },
-  { id: 'roshar', label: 'Roshar', route: '/roshar' },
-  { id: 'nalthis', label: 'Nalthis', route: '/nalthis' },
-  { id: 'projetos-secretos', label: 'Projetos Secretos', route: '/projetos-secretos' },
-  { id: 'arquivos', label: 'Arquivos da Cosmere', route: '/arquivos' },
-  { id: 'jornada', label: 'Sua Jornada', route: '/jornada' },
-  { id: 'biblioteca', label: 'Biblioteca Trama', route: '/biblioteca' },
-  { id: 'newsletter', label: 'Newsletter', route: '.', hash: 'newsletter' },
-];
+import type { CampaignHighlight, ReadingPath } from '../types';
 
 export const readingPaths: ReadingPath[] = [
   {

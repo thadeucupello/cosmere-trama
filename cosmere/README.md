@@ -128,7 +128,7 @@ da Trama pode atualizar textos, links e status sem mexer em código React.
 | Livros, capas, status de publicação, links de compra | `src/data/books.ts` |
 | Textos e cores de cada mundo (Scadrial, Roshar, Nalthis, Projetos Secretos) | `src/data/worlds.ts` |
 | Trilhas de leitura recomendadas | `src/data/content.ts` → `readingPaths` |
-| Itens do menu (Bússola) | `src/data/content.ts` → `navItems` |
+| Itens do menu e do rodapé | `src/data/menu.ts` → `menuGroups` |
 | Banner de campanha em destaque (ex.: lançamento de um livro) | `src/data/content.ts` → `campaignHighlight` |
 
 ### Adicionando ou atualizando um livro

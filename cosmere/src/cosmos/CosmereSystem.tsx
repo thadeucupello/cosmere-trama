@@ -43,6 +43,11 @@ export default function CosmereSystem() {
       H = box.clientHeight;
       lines.current!.width = W * dpr;
       lines.current!.height = H * dpr;
+      // se o aparelho aumenta a letra, o título encolhe para caber
+      const heading = title.current!.parentElement!;
+      heading.style.fontSize = '';
+      const wide = title.current!.getBoundingClientRect().width;
+      if (wide > W * 0.96) heading.style.fontSize = `${(parseFloat(getComputedStyle(heading).fontSize) * W * 0.94) / wide}px`;
       const a = box.getBoundingClientRect();
       const b = title.current!.getBoundingClientRect();
       const mid = (b.top + b.bottom) / 2 - a.top;
