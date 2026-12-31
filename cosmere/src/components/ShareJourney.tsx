@@ -5,6 +5,8 @@ import { drawJourney } from '../lib/journeyImage';
 interface Props { stops: Stop[]; read: string[]; onClose: () => void }
 
 const NAME = 'minha-jornada-na-cosmere.jpg';
+/** No iPhone e no iPad, baixar manda para o app Arquivos. Só a janela de compartilhar salva nas Fotos. */
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 /** Janela com a arte pronta. A imagem é feita antes do toque em Compartilhar, como o iPhone exige. */
 export default function ShareJourney({ stops, read, onClose }: Props) {
@@ -40,10 +42,13 @@ export default function ShareJourney({ stops, read, onClose }: Props) {
       <div className="share__body">
         <h2 id="share-title">Sua jornada está pronta</h2>
         {art ? <img src={art.url} alt="Mapa da sua jornada na Cosmere, com os livros já lidos em destaque" width={1080} height={1920} /> : <div className="share__wait" role="status">{note ? '' : 'Montando seu mapa'}</div>}
+        {art && isApple && !note && (
+          <p>{canShare ? <>Para guardar na galeria, toque no botão e escolha <strong>Salvar Imagem</strong>.</> : <>Para guardar na galeria, toque e segure a imagem e escolha <strong>Salvar em Fotos</strong>.</>}</p>
+        )}
         {note && <p role="alert">{note}</p>}
         <div className="actions">
-          {canShare && <button type="button" className="btn" onClick={share}>Compartilhar</button>}
-          {art && <a className={`btn ${canShare ? 'btn--line' : ''}`} href={art.url} download={NAME}>Baixar imagem</a>}
+          {canShare && <button type="button" className="btn" onClick={share}>{isApple ? 'Salvar ou compartilhar' : 'Compartilhar'}</button>}
+          {art && !isApple && <a className={`btn ${canShare ? 'btn--line' : ''}`} href={art.url} download={NAME}>Baixar imagem</a>}
           <button type="button" className="btn btn--line" onClick={() => dialog.current!.close()}>Fechar</button>
         </div>
       </div>
