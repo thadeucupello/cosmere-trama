@@ -262,3 +262,10 @@ divulgado mostra este site dentro de uma moldura, a lista também é guardada pe
 página de fora (`api/campaign.js`, no repositório `ediouro`), por mensagens
 `cosmere:pedir`, `cosmere:guardar` e `cosmere:lidos`. A arte de compartilhar
 (1080×1920) é desenhada no próprio aparelho por `src/lib/journeyImage.ts`.
+
+## Teste "Qual é o seu próximo livro?"
+
+Página `/proximo-livro`. Perguntas, pontos de cada resposta e motivos ficam em
+`src/data/quiz.ts`. O teste nunca indica um livro já marcado como lido nem pula a
+ordem de uma série: a Era Dois só aparece depois de O Herói das Eras, e O Homem
+Iluminado só depois de Ritmo da Guerra.

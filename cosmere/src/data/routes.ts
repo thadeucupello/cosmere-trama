@@ -1,5 +1,6 @@
 import type { PlanetKind } from '../cosmos/renderer';
 import type { PathId } from '../types';
+import { books } from './books';
 
 export interface Stop {
   planet: PlanetKind;
@@ -12,6 +13,12 @@ export interface Stop {
 
 /** Identifica o livro da parada, também quando ele é um volume de um box. */
 export const stopId = (stop: Stop) => stop.thumb ?? stop.bookId;
+
+/** Endereço do livro da parada, na página do mundo dele. */
+export const linkTo = (stop: Stop) => {
+  const world = books.find((b) => b.id === stop.bookId)!.world;
+  return `/${world === 'secret-projects' ? 'projetos-secretos' : world}#${stop.bookId}`;
+};
 
 /** Pergunta que apresenta cada rota. */
 export const routePrompt: Record<PathId, string> = {

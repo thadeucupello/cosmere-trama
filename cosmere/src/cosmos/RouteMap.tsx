@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { books } from '../data/books';
 import { readingPaths } from '../data/content';
 import { cosmos } from '../data/cosmos';
-import { routePrompt, routes, stopId, type Stop } from '../data/routes';
+import { linkTo, routePrompt, routes, stopId, type Stop } from '../data/routes';
 import { getThumb } from '../data/thumbs';
 import ShareJourney from '../components/ShareJourney';
 import { useRead } from '../hooks/useRead';
@@ -13,11 +12,6 @@ import { prefersStill } from './renderer';
 import Stars from './Stars';
 
 interface Props { selected: PathId | null; onSelect: (id: PathId) => void }
-
-const linkTo = (stop: Stop) => {
-  const world = books.find((b) => b.id === stop.bookId)!.world;
-  return `/${world === 'secret-projects' ? 'projetos-secretos' : world}#${stop.bookId}`;
-};
 
 /**
  * Posição das paradas: onda na horizontal em telas largas, zigue-zague vertical no celular.

@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import QuizInvite from '../components/QuizInvite';
 import RouteMap from '../cosmos/RouteMap';
 import { readingPaths } from '../data/content';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -22,6 +23,7 @@ export default function ReadingJourney() {
         <p className="tagline">Toda leitura começa com uma escolha</p>
         <Fit lines={['Jornada']} em={4.76} prefix="Sua" />
         <p className="lead">Não existe uma ordem obrigatória para descobrir a Cosmere. Escolha a rota que combina com o tipo de história que você quer viver agora.</p>
+        <QuizInvite />
       </div></header>
 
       {selectedRoute && (

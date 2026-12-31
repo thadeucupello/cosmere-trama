@@ -40,6 +40,11 @@ const pages = [
     description: 'Escolha sua trilha de leitura recomendada para começar no universo de Brandon Sanderson.',
   },
   {
+    path: '/proximo-livro',
+    title: 'Qual é o seu próximo livro? | Descubra a Cosmere — Editora Trama',
+    description: 'Responda a três perguntas e descubra qual livro de Brandon Sanderson combina com você agora.',
+  },
+  {
     path: '/biblioteca',
     title: 'Biblioteca Trama | Descubra a Cosmere',
     description: 'Explore os livros de Brandon Sanderson publicados pela Editora Trama e encontre sua próxima jornada.',
