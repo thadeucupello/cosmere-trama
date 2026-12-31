@@ -1,5 +1,5 @@
 import type { Book } from '../types';
-import BookPurchaseAction from './BookPurchaseAction';
+import Availability from './Availability';
 
 export const statusLabel: Record<Book['status'], string> = {
   published: 'Publicado',
@@ -27,7 +27,7 @@ export default function BookCard({ book, highlighted = false }: { book: Book; hi
         <h3>{book.title}</h3>
         {book.originalTitle && <p className="book-card__original" lang="en">{book.originalTitle}</p>}
         <p>{book.description}</p>
-        <BookPurchaseAction book={book} />
+        <Availability book={book} />
       </div>
     </article>
   );

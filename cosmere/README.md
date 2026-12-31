@@ -44,10 +44,10 @@ O site segue as artes do **guia de leitura** da Trama:
   `src/data/content.ts`.
 - **Miniaturas da home**: `src/assets/books/thumbs/<id-do-livro>.webp`, 360 px.
 
-### Ainda depende da Trama
+### Compra
 
-- **Vento e Verdade**: incluir o link oficial de compra em `src/data/books.ts`.
-- **Box Wax & Wayne**: confirmar se ainda está em pré-venda.
+O site não tem links de compra. Livros `published` mostram "Disponível nas livrarias"
+(`src/components/Availability.tsx`).
 
 ---
 
@@ -145,14 +145,11 @@ Abra `src/data/books.ts` e edite (ou copie) um objeto de livro:
   description: 'Descrição curta e sem spoilers.',
   status: 'preorder', // 'published' | 'preorder' | 'coming-soon'
   cover: '/src/assets/books/mistborn-era2-1.jpg',
-  purchaseUrl: 'https://...',
 }
 ```
 
 - Se `cover` não for definido, o site mostra um placeholder elegante no lugar
   da capa — nunca uma imagem quebrada.
-- Se `purchaseUrl` não for definido, o botão "Comprar" simplesmente não
-  aparece — o site nunca cria um link quebrado.
 - O card de "Vento e Verdade" está marcado com `featured: true`, o que ativa
   o destaque visual de lançamento mais recente na seção Roshar.
 
@@ -191,22 +188,13 @@ dos Reis, Palavras de Radiância, Sacramentadora, Ritmo da Guerra, Warbreaker,
 Tress, Yumi e o Pintor de Pesadelos, O Manual do Mago Frugal, O Homem
 Iluminado — **catálogo principal 100% com capas reais.** Todas foram
 redimensionadas e comprimidas (máx. 900px, JPEG otimizado) para manter o
-site rápido.: Vento e Verdade está exibindo a capa da edição
-internacional (em inglês) como referência temporária, sinalizada com o rótulo
-"Capa provisória" na própria interface (campo `coverIsProvisional: true` em
-`books.ts`). Substitua por `coverIsProvisional: false` e a arte oficial em
-português assim que estiver disponível.
+site rápido.
 
 **Mistborn — Era Dois**: além do box (já publicado), o catálogo já inclui os
 quatro romances avulsos (A Liga da Lei, As Sombras de Si Mesmo, Os
 Braceletes da Perdição, O Metal Perdido) marcados como `coming-soon`, prontos
 para virar `published` assim que as vendas individuais abrirem — basta trocar
-o `status` e adicionar o `purchaseUrl` de cada um em `books.ts`.
-
-Pendências identificadas na conferência do catálogo (julho de 2026):
-- **Vento e Verdade**: não localizado à venda em lojaeditoratrama.com.br no
-  momento da checagem — confirme o link e a data antes de mudar o status
-  para `published`.
+o `status` de cada um em `books.ts`.
 
 ---
 

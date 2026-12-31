@@ -61,6 +61,7 @@ button, input { font: inherit; color: inherit; }
 /* fundo claro: leitura longa e faixas amarelas */
 .paper, .band--yellow, .newsletter { --ink: #0a0a0a; --soft: #4a4a4a; --tint: #efefef; }
 .paper { background: #fff; color: var(--ink); }
+.paper .book-card__available { color: var(--ink); }
 
 /* Livro: lombada clara e sombra, como nas artes */
 .book { width: 100%; aspect-ratio: 640 / 1010; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: 0 1.2em 2.2em -0.6em rgba(0, 0, 0, 0.55), 0 0.2em 0.5em rgba(0, 0, 0, 0.25); }
@@ -232,10 +233,7 @@ button, input { font: inherit; color: inherit; }
 .book-card h3 { color: var(--ink); font-weight: 700; font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.02em; }
 .book-card__original { font-size: 0.95rem; margin-top: -0.3rem; }
 .book-card__flag { padding: 0.15rem 0.5rem; background: var(--yellow); color: var(--black); font-weight: 600; font-size: 0.9rem; }
-.book-card__pending-note { margin-top: auto; }
-.retail-purchase, .book-card a.btn { margin-top: auto; padding-top: 0.4rem; }
-.book-card .btn { min-height: 46px; padding: 0.55rem 1rem; }
-.retail-purchase__panel { margin-top: 0.7rem; padding: 0.9rem 1rem; background: var(--tint); color: var(--ink); }
+.book-card__available { margin-top: auto; padding-top: 0.5rem; color: var(--yellow); font-weight: 600; }
 .is-highlighted .book { outline: 5px solid var(--yellow); outline-offset: 5px; }
 .single { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
 .single .book-card { flex-direction: row; gap: 1.8rem; }

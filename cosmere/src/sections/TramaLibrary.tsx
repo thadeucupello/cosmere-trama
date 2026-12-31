@@ -134,7 +134,7 @@ export default function TramaLibrary() {
           ))}
         </div>
         <div className="filters" role="group" aria-label="Filtrar por disponibilidade">
-          {availabilityFilters.map((f) => (
+          {availabilityFilters.filter((f) => f.id === 'todos' || books.some((b) => b.status === f.id)).map((f) => (
             <button key={f.id} type="button" aria-pressed={availabilityFilter === f.id} onClick={() => setAvailabilityFilter(f.id)}>{f.label}</button>
           ))}
         </div>
