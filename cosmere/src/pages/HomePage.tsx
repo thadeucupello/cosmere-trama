@@ -11,5 +11,5 @@ import AboutAuthor from '../sections/AboutAuthor';
 
 export default function HomePage() {
   useEffect(() => { document.title = 'Descubra a Cosmere | Brandon Sanderson na Editora Trama'; }, []);
-  return <><Hero /><QuizBand /><BattleBand /><LaunchSpotlight /><WhatIsCosmere /><WorldPosters /><PathSelector /><LatestArticles /><AboutAuthor /></>;
+  return <><Hero /><WhatIsCosmere /><WorldPosters /><PathSelector /><LaunchSpotlight /><QuizBand /><BattleBand /><LatestArticles /><AboutAuthor /></>;
 }
