@@ -75,6 +75,7 @@ export default function BookBattle() {
   const draw = useCallback(() => drawBattle(champion!, battle!.podium), [champion, battle]);
   const total = (fighters?.length ?? 1) - 1;
   const full = picked.length === MAX;
+  const final = stage === 'duel' && choices.length + 1 === total;
 
   return (
     <section className={`quiz battle ${champion ? 'quiz--done' : ''}`} id="batalha">
@@ -87,6 +88,9 @@ export default function BookBattle() {
             <div className="quiz__step">
               <h1 ref={heading} tabIndex={-1} className="title title--xl">Batalha dos Livros</h1>
               <p className="lead">Escolha de {MIN} a {MAX} livros que você já leu. Eles duelam, dois a dois, até sobrar o seu campeão.</p>
+              {read.length < MIN && (
+                <p className="battle__hint">{read.length ? 'Leu só um até agora?' : 'Ainda não leu nenhum?'} <Link to="/proximo-livro">Descubra o seu próximo livro</Link></p>
+              )}
               <div className="quiz__shelf">
                 {allStops.map((stop) => {
                   const id = stopId(stop);
@@ -110,11 +114,12 @@ export default function BookBattle() {
         {battle?.duel && (
           <>
             <div className="quiz__top">
-              <p>{choices.length + 1 === total ? 'Final' : `Duelo ${choices.length + 1} de ${total}`}</p>
+              <p>{final && total > 1 ? 'Último duelo' : `Duelo ${choices.length + 1} de ${total}`}</p>
               <div className="quiz__steps" aria-hidden="true">{Array.from({ length: total }, (_, i) => <i key={i} className={i <= choices.length ? 'is-on' : ''} />)}</div>
             </div>
-            <div className="battle__duel" key={choices.length}>
-              <h1 ref={heading} tabIndex={-1} className="title title--xl">Qual você salva?</h1>
+            <div className={`battle__duel ${final ? 'battle__duel--final' : ''}`} key={choices.length}>
+              <h1 ref={heading} tabIndex={-1} className="title title--xl">{final ? 'A grande final' : 'Qual você salva?'}</h1>
+              {final && <p className="lead">Só um será o seu campeão. Qual você salva?</p>}
               <div className="battle__pair">
                 {battle.duel.map((stop, side) => (
                   <button type="button" key={stopId(stop)} onClick={() => choose(side)}

@@ -185,6 +185,7 @@ button, input { font: inherit; color: inherit; }
 .share__wait { display: grid; place-items: center; background: var(--black); color: var(--soft); }
 .share .actions { justify-content: center; }
 .route__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 3rem; padding: 1.6rem var(--gutter) 0; border-top: 1px solid #444; }
+.route__foot + .route__foot { margin-top: 1.6rem; }
 .route__foot h3 { font-weight: 900; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); line-height: 1.05; letter-spacing: -0.03em; }
 .route__foot p { margin-top: 0.5rem; color: var(--soft); }
 .route__foot p strong { color: var(--ink); }
@@ -201,6 +202,13 @@ button, input { font: inherit; color: inherit; }
 .quiz-band__planets { display: flex; align-items: center; justify-content: center; }
 .quiz-band__planets .planet { flex: none; width: 48%; height: auto; margin-inline: -5%; }
 .quiz-band__planets .planet:nth-child(2) { z-index: 1; width: 60%; }
+.battle-band { background: var(--black); }
+.battle-band .lead { text-wrap: balance; }
+.battle-band .wrap { grid-template-columns: 1fr 1.1fr; }
+.battle-band__pair { display: flex; justify-content: center; gap: 12%; padding-block: 1.5rem; }
+.battle-band__pair span { position: relative; isolation: isolate; width: 30%; rotate: 5deg; }
+.battle-band__pair span + span { rotate: -5deg; }
+.battle-band__pair .planet { position: absolute; z-index: -1; top: 50%; left: 50%; width: 165%; max-width: none; height: auto; translate: -50% -50%; }
 .quiz-invite { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: 1.6rem; }
 .quiz { position: relative; isolation: isolate; overflow: clip; display: grid; min-height: calc(100svh - 68px); background: var(--black); color: #fff; }
 .quiz .stars { z-index: -2; }
@@ -253,6 +261,13 @@ button, input { font: inherit; color: inherit; }
 @media (hover: hover) { .battle__pair button:hover .book { transform: translateY(-8px); } }
 .battle__pair .is-in .book { outline: 4px solid var(--yellow); transform: scale(1.04); }
 .battle__pair .is-out { opacity: 0; transform: translateY(70px) rotate(7deg); }
+.battle__duel--final { animation-duration: 0.9s; }
+.battle__duel--final h1 { color: var(--yellow); font-size: clamp(2.6rem, 1.6rem + 4.6vw, 5.4rem); }
+.battle__duel--final .lead { margin-inline: auto; text-wrap: balance; }
+.battle__duel--final .battle__pair { grid-template-columns: repeat(2, minmax(0, 360px)); gap: clamp(0.7rem, 7vw, 7rem); margin-top: clamp(1.6rem, 4vh, 2.6rem); }
+.battle__duel--final .battle__cover { max-height: 47svh; }
+.battle__hint { margin-top: 0.9rem; }
+.battle__hint a { display: inline-block; padding-block: 0.5rem; color: var(--yellow); font-weight: 600; }
 .battle__podium { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.8rem 0 0; padding: 0; list-style: none; }
 .battle .quiz__result .actions { margin-top: 1.5rem; }
 .battle__podium li { display: flex; align-items: center; gap: 0.9rem; max-width: 270px; }
@@ -477,7 +492,7 @@ button, input { font: inherit; color: inherit; }
   .poster-hero__moon--b { width: 18vw; top: 46vw; }
 }
 @media (max-width: 760px) {
-  .quiz-band .wrap { grid-template-columns: 1fr; }
+  .quiz-band .wrap, .battle-band .wrap { grid-template-columns: 1fr; }
   .quiz-band__planets { order: -1; }
   .quiz-band .btn { width: 100%; }
   .quiz__planet { top: auto; bottom: -30vw; right: -34vw; width: 105vw; translate: none; }

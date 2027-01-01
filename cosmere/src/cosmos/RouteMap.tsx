@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { readingPaths } from '../data/content';
+import { MIN } from '../data/battle';
 import { cosmos } from '../data/cosmos';
 import { linkTo, routePrompt, routes, stopId, type Stop } from '../data/routes';
 import { readingTotal } from '../data/pages';
@@ -177,6 +178,15 @@ export default function RouteMap({ selected, onSelect }: Props) {
         </div>
         <button type="button" className="btn" onClick={() => onSelect(view)} aria-pressed={chosen}>{chosen ? 'Jornada escolhida' : 'Escolher esta jornada'}</button>
       </div>
+      {read.length >= MIN && (
+        <div className="route__foot">
+          <div>
+            <h3>Qual deles é o seu favorito?</h3>
+            <p>Coloque os livros que você já leu frente a frente e descubra o seu campeão.</p>
+          </div>
+          <Link className="btn btn--line" to="/batalha">Batalha dos Livros</Link>
+        </div>
+      )}
     </div>
   );
 }
