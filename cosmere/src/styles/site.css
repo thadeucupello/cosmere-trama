@@ -237,6 +237,29 @@ button, input { font: inherit; color: inherit; }
 .quiz__links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 1.4rem; }
 .quiz__links > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
+.battle__bar { align-items: center; justify-content: space-between; }
+.battle__bar p { line-height: 1.3; }
+.battle__bar strong { display: block; font-size: 1.15rem; }
+.btn:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
+.battle .quiz__shelf button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
+.battle__duel { margin-block: auto; text-align: center; animation: appear 0.35s both; }
+.battle__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; align-items: start; gap: clamp(1rem, 9vw, 9rem); margin-top: clamp(2rem, 5vh, 3.4rem); }
+.battle__pair button { padding: 0; border: 0; background: none; color: #fff; cursor: pointer; transition: transform 0.55s var(--ease), opacity 0.55s; }
+/* as capas ficam apoiadas na mesma linha */
+.battle__cover { position: relative; isolation: isolate; display: flex; align-items: flex-end; aspect-ratio: 630 / 1000; max-height: 46svh; margin-inline: auto; }
+.battle__cover .planet { position: absolute; z-index: -1; top: 50%; left: 50%; width: 165%; max-width: none; height: auto; translate: -50% -50%; }
+.battle__cover .book { transition: transform 0.35s var(--ease); }
+.battle__pair strong { display: block; margin-top: 1.1rem; font-size: clamp(1.05rem, 1rem + 0.5vw, 1.4rem); line-height: 1.2; text-wrap: balance; text-shadow: 0 0 12px #0a0a0a, 0 0 4px #0a0a0a; }
+@media (hover: hover) { .battle__pair button:hover .book { transform: translateY(-8px); } }
+.battle__pair .is-in .book { outline: 4px solid var(--yellow); transform: scale(1.04); }
+.battle__pair .is-out { opacity: 0; transform: translateY(70px) rotate(7deg); }
+.battle__podium { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.8rem 0 0; padding: 0; list-style: none; }
+.battle .quiz__result .actions { margin-top: 1.5rem; }
+.battle__podium li { display: flex; align-items: center; gap: 0.9rem; max-width: 270px; }
+.battle__podium .book { flex: none; width: 54px; }
+.battle__podium small { display: block; color: var(--soft); font-size: 0.95rem; }
+.battle__podium strong { line-height: 1.25; }
+
 .articles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem clamp(1.2rem, 2.5vw, 2.2rem); margin-top: 2.5rem; }
 .articles--4 { grid-template-columns: repeat(4, 1fr); }
 .articles--3 { grid-template-columns: repeat(3, 1fr); }

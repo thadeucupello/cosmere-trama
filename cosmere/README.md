@@ -270,12 +270,19 @@ Página `/proximo-livro`. Perguntas, pontos de cada resposta e motivos ficam em
 ordem de uma série: a Era Dois só aparece depois de O Herói das Eras, e O Homem
 Iluminado só depois de Ritmo da Guerra.
 
+## Batalha dos Livros
+
+Página `/batalha`. De 2 a 8 livros se enfrentam em duelos sorteados, até sobrar o
+campeão. Começa com os livros marcados em "Já li", mas a escolha da batalha não altera
+essa lista. As regras ficam em `src/data/battle.ts`, e a arte de compartilhar, em
+`src/lib/battleImage.ts`. Nenhum voto é guardado nem enviado.
+
 ## Medição de visitas
 
 O site avisa a página de fora a cada página aberta (`src/lib/host.ts`), e ela conta a
 visita no Vercel Analytics do projeto `ediouro`, sem cookies. Além das páginas, contam
-`/proximo-livro/resultado` e `/jornada/compartilhar`. Respostas do teste e livros
-marcados não são enviados. Quem abre pelo endereço da Vercel não é contado.
+`/proximo-livro/resultado`, `/jornada/compartilhar`, `/batalha/resultado` e
+`/batalha/compartilhar`. Respostas do teste, escolhas da batalha e livros marcados não são enviados. Quem abre pelo endereço da Vercel não é contado.
 
 ## Páginas e horas de leitura
 

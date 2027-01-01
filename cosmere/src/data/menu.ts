@@ -14,6 +14,7 @@ export const menuGroups = [
     links: [
       { to: '/jornada', label: 'Por onde começar' },
       { to: '/proximo-livro', label: 'Próximo livro' },
+      { to: '/batalha', label: 'Batalha dos Livros' },
       { to: '/biblioteca', label: 'Livros' },
       { to: '/arquivos', label: 'Guias' },
     ],

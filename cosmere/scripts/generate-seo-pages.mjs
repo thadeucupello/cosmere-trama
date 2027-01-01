@@ -45,6 +45,11 @@ const pages = [
     description: 'Responda a três perguntas e descubra qual livro de Brandon Sanderson combina com você agora.',
   },
   {
+    path: '/batalha',
+    title: 'Batalha dos Livros | Descubra a Cosmere — Editora Trama',
+    description: 'Coloque os livros de Brandon Sanderson frente a frente, escolha um de cada vez e descubra qual é o seu campeão.',
+  },
+  {
     path: '/biblioteca',
     title: 'Biblioteca Trama | Descubra a Cosmere',
     description: 'Explore os livros de Brandon Sanderson publicados pela Editora Trama e encontre sua próxima jornada.',
